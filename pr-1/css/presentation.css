@@ -259,7 +259,7 @@ html, body {
   border-right: 2px solid rgba(187,149,98,.40);
 }
 .reveal .slides > section:not(:first-child)::after { content: none; }
-/* Nieco większy górny margines treści na slajdach 2–17; slajd tytułowy bez zmian. */
+/* Nieco większy górny margines treści na slajdach 2–18; slajd tytułowy bez zmian. */
 .reveal .slides > section:not(:first-child) .slide-content {
   position: relative;
   z-index: 1;
@@ -271,7 +271,7 @@ html, body {
 }
 
 /* ============================================================
- * Warstwa treści slajdów 2–16.
+ * Warstwa treści slajdów 2–17.
  * Slajd tytułowy i pasek z grafiką (::before) pozostają bez zmian.
  * ============================================================ */
 
@@ -930,7 +930,7 @@ html, body {
   .reveal .title-layout { grid-template-columns: minmax(0, 1fr) 250px; }
 }
 
-/* ---------- Slajd 4: ciągi interpolacyjne ---------- */
+/* ---------- Slajd 5: ciągi interpolacyjne ---------- */
 .reveal .definition {
   margin: -6px 0 14px;
   font-size: 21px;
@@ -957,7 +957,7 @@ html, body {
 .reveal .split--interp .stack > .thm:nth-child(2)::before { width: calc((100% - 44px) * 2 / 3); }
 .reveal .split--interp .stack > .thm:nth-child(3)::before { width: calc(100% - 44px); }
 
-/* ---------- Slajd 5: ciągi interpolacyjne przestrzeni interpolacyjnych ---------- */
+/* ---------- Slajd 6: ciągi interpolacyjne przestrzeni interpolacyjnych ---------- */
 .reveal .split--hx { grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr); }
 .reveal .split--hx .figure .diagram-wrap { margin: auto 0; }
 .reveal .split--hx .thm-label { letter-spacing: 0.1em; }
@@ -973,7 +973,7 @@ html, body {
 .reveal .slides section.present .diagram--slow svg.diagram .pop,
 .reveal .slides section.present .diagram--slow.diagram-wrap .pop { animation-duration: 0.9s; }
 
-/* ---------- Slajd 6: zagadnienie odwrotne ---------- */
+/* ---------- Slajd 7: zagadnienie odwrotne ---------- */
 /* Dwie karty po lewej na wysokość okna z diagramem; karta twierdzenia wypełnia resztę. */
 .reveal .split--dual { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
 .reveal .split--dual .stack { display: flex; flex-direction: column; gap: 16px; }
@@ -982,7 +982,7 @@ html, body {
 /* Złote kreski nad kartami: 1/2 i cała szerokość. */
 .reveal .split--dual .stack > .thm:nth-child(1)::before { width: calc((100% - 44px) / 2); }
 
-/* ---------- Slajd 15: obszary kołowe ---------- */
+/* ---------- Slajd 16: obszary kołowe ---------- */
 /* Okno animacji po prawej, na wysokość kart; rysunek wyśrodkowany w pionie. */
 .reveal .split--hm { align-items: stretch; }
 .reveal .split--hm .stack > .thm { font-size: 19px; padding-top: 12px; padding-bottom: 10px; }
@@ -992,7 +992,7 @@ html, body {
 .reveal .split--hm .stack > .thm:nth-child(2)::before { width: calc((100% - 44px) * 2 / 3); }
 .reveal .split--hm .stack > .thm:nth-child(3)::before { width: calc(100% - 44px); }
 
-/* ---------- Slajd 16: miary Carlesona i operatory złożenia na Ω ---------- */
+/* ---------- Slajd 17: miary Carlesona i operatory złożenia na Ω ---------- */
 /* Dwie kolumny równej wysokości; w każdej dwie ramki, druga wypełnia resztę. */
 .reveal .split--omega { align-items: stretch; }
 .reveal .split--omega .stack { display: flex; flex-direction: column; gap: 16px; }
@@ -1002,7 +1002,7 @@ html, body {
 .reveal .split--omega .stack > :nth-child(2)::before,
 .reveal .split--omega .stack > :only-child::before { width: calc(100% - 44px); }
 
-/* ---------- Slajd 7: rys historyczny ---------- */
+/* ---------- Slajd 8: rys historyczny ---------- */
 /* Dwie kolumny ramek (operator złożenia, wagowy operator złożenia), pod nimi monografie. */
 .reveal .history { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); gap: 12px 22px; margin-top: 6px; }
 .reveal .history-col { grid-row: 1 / span 4; display: grid; grid-template-rows: subgrid; }
@@ -1023,7 +1023,7 @@ html, body {
 /* Ramki wchodzą kolejno, wolniej niż na innych slajdach. */
 .reveal .slides section.present .history .enter { animation-duration: 0.9s; animation-delay: calc(var(--i, 0) * 0.8s + 0.3s); }
 
-/* ---------- Slajd 8: zagadnienia ---------- */
+/* ---------- Slajd 9: zagadnienia ---------- */
 /* Dwie ramki równej wysokości: po lewej wzór i iteracje, po prawej zagadnienia; pod nimi prace w jednej kolumnie. */
 .reveal .scope { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: stretch; margin-top: 4px; }
 .reveal .scope .thm { font-size: 23px; line-height: 1.45; padding: 16px 22px 14px; }
@@ -1041,7 +1041,7 @@ html, body {
 .reveal .scope-papers i { font-style: italic; }
 .reveal .nowrap { white-space: nowrap; }
 
-/* Slajd 9: automorfizmy eliptyczne — ramki po lewej na wysokość okna animacji */
+/* Slajd 10: automorfizmy eliptyczne — ramki po lewej na wysokość okna animacji */
 .reveal .split--auto { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: stretch; gap: 24px; }
 .reveal .split--auto .disk-auto-figure { position: static; width: auto; align-self: stretch; padding: 12px 14px 12px; display: flex; flex-direction: column; justify-content: center; }
 .reveal .split--auto .thm .formula { margin: 0.25em 0; }
@@ -1061,10 +1061,10 @@ html, body {
 .reveal .split--auto3 .stack > .thm:nth-child(2)::before { width: calc((100% - 44px) * 2 / 3); }
 .reveal .split--auto3 .stack > .thm:nth-child(3)::before { width: calc(100% - 44px); }
 .reveal .paper-foot--lines { font-size: 14.5px; right: 90px; white-space: nowrap; }
-/* Slajd 8: ramki i lista prac wchodzą kolejno, co 0,8 s (jak na slajdzie 7) */
+/* Slajd 9: ramki i lista prac wchodzą kolejno, co 0,8 s (jak na slajdzie 8) */
 .reveal .slides section.present .scope .enter,
 .reveal .slides section.present .scope-papers.enter { animation-duration: 0.9s; animation-delay: calc(var(--i, 0) * 0.8s + 0.3s); }
-/* Slajd 12: dwie kolumny — po lewej definicje, po prawej twierdzenia; wiersze wyrównane */
+/* Slajd 13: dwie kolumny — po lewej definicje, po prawej twierdzenia; wiersze wyrównane */
 .reveal .ob-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 14px 22px; margin-top: 4px; }
 .reveal .ob-grid > .thm { font-size: 20px; padding-top: 14px; padding-bottom: 12px; }
 .reveal .ob-grid > .thm:nth-child(1) { grid-column: 1; grid-row: 1; }
@@ -1079,9 +1079,9 @@ html, body {
 .reveal .ob-grid > .thm:nth-child(1)::before, .reveal .ob-grid > .thm:nth-child(3)::before { width: calc((100% - 44px) / 2); }
 .reveal .ob-grid > .thm:nth-child(2)::before, .reveal .ob-grid > .thm:nth-child(4)::before { width: calc(100% - 44px); }
 .reveal .slides section.present .ob-grid .enter { animation-duration: 0.9s; animation-delay: calc(var(--i, 0) * 0.8s + 0.3s); }
-/* Slajd 13: ramki po lewej, okno animacji jednostajnej wypukłości po prawej */
+/* Slajd 14: ramki po lewej, okno animacji jednostajnej wypukłości po prawej */
 .reveal .split--auto .uc-figure { position: static; width: auto; min-height: 0; align-self: stretch; margin: 0; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; }
-/* Slajd 14: ramki po lewej, animacja macierzy Toeplitza po prawej */
+/* Slajd 15: ramki po lewej, animacja macierzy Toeplitza po prawej */
 .reveal .split--toeplitz { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); }
 .reveal .split--toeplitz { align-items: stretch; }
 .reveal .split--toeplitz .stack { display: flex; flex-direction: column; gap: 12px; }
@@ -1099,7 +1099,7 @@ html, body {
   content: ""; position: absolute; top: 0; left: 22px; width: calc(100% - 44px); height: 3px;
   border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--gold), var(--gold-2));
 }
-/* Slajd 17: nawiązanie do slajdu tytułowego — duże zdjęcie po prawej, bez paska bocznego */
+/* Slajd 18: nawiązanie do slajdu tytułowego — duże zdjęcie po prawej, bez paska bocznego */
 .reveal .slides > section.closing::before { content: none; }
 .reveal .slides > section.closing .slide-content.closing-layout {
   display: grid; margin-left: 0; width: 100%; padding: 0;
@@ -1172,3 +1172,23 @@ html, body {
 /* Nagłówek „Tematy” tuż nad blokiem tematów; blok wyśrodkowany w pionie w kolumnie */
 .reveal .overview > div:last-of-type { justify-content: center; }
 .reveal .overview > div:last-of-type .topics { flex: 0 0 auto; }
+/* Slajd 4: podobieństwa i różnice przestrzeni Hardy’ego, Dirichleta i Blocha */
+.reveal .compare { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.reveal .compare > .thm { font-size: 18px; line-height: 1.38; padding: 12px 20px 10px; }
+.reveal .compare > .thm::before { left: 20px; }
+/* Złote kreski: 1/2 i cała szerokość. */
+.reveal .compare-common::before { width: calc((100% - 40px) / 2); }
+.reveal .compare-diff::before { width: calc(100% - 40px); }
+.reveal .compare-common .gold-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.25em 36px; margin: 0.15em 0 0.1em; }
+.reveal .compare-common .gold-list li { margin: 0; }
+.reveal .compare-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 2px 0 0; font-size: 17px; line-height: 1.3; }
+.reveal .compare-table th,
+.reveal .compare-table td { text-align: left; vertical-align: middle; padding: 4px 12px; border: none; }
+.reveal .compare-table thead th { font-weight: 700; color: var(--ink); padding-top: 0; padding-bottom: 6px; border-bottom: 1.5px solid rgba(195, 148, 87, 0.55); }
+.reveal .compare-table th:first-child { width: 23%; padding-left: 0; }
+.reveal .compare-table tbody th { font-weight: 500; color: var(--slate); }
+.reveal .compare-table tbody tr + tr > * { border-top: 1px solid var(--hairline); }
+.reveal .compare-incl { margin: 8px 0 0; text-align: center; font-size: 17px; color: var(--ink-2); }
+/* Ramki co 0,8 s, potem wiersze tabeli co 1,4 s. */
+.reveal .slides section.present .compare > .enter { animation-duration: 0.9s; animation-delay: calc(var(--i, 0) * 0.8s + 0.3s); }
+.reveal .slides section.present .compare .enter-row { animation-duration: 2.4s; animation-delay: calc((var(--i, 0) - 2) * 1.4s + 1.6s); }
