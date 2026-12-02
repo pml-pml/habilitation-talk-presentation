@@ -1188,7 +1188,6 @@ html, body {
 .reveal .compare-table th:first-child { width: 23%; padding-left: 0; }
 .reveal .compare-table tbody th { font-weight: 500; color: var(--slate); }
 .reveal .compare-table tbody tr + tr > * { border-top: 1px solid var(--hairline); }
-.reveal .compare-incl { margin: 8px 0 0; text-align: center; font-size: 17px; color: var(--ink-2); }
 /* Ramki co 0,8 s, potem wiersze tabeli co 1,4 s. */
 .reveal .slides section.present .compare > .enter { animation-duration: 0.9s; animation-delay: calc(var(--i, 0) * 0.8s + 0.3s); }
 .reveal .slides section.present .compare .enter-row { animation-duration: 2.4s; animation-delay: calc((var(--i, 0) - 2) * 1.4s + 1.6s); }
