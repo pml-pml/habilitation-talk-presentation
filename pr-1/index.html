@@ -83,6 +83,7 @@
   <p><strong>Slajd 2/18 · Prace i tematy</strong></p>
   <p><strong>Czas:</strong> 1:00 · <strong>na zegarze:</strong> 0:30–1:30</p>
   <p>1. Ciągi interpolacyjne dla przestrzeni interpolacyjnych.<br>2. Wagowe operatory złożenia i&nbsp;ich własności, w&nbsp;tym:<br>2.a. widma odwracalnych operatorów na przestrzeniach Hardy’ego, Dirichleta i&nbsp;Blocha,<br>2.b. własności porządkowe,<br>2.c. podprzestrzenie niezmiennicze operatora przesunięcia,<br>2.d. własność bycia operatorem Toeplitza.<br>3. Przestrzenie Hardy’ego na obszarach.</p>
+  <p>Motto: zdanie J.&nbsp;H.&nbsp;Shapiro, usłyszane na konferencji w&nbsp;Sewilli, prawdopodobnie w&nbsp;2007&nbsp;r.</p>
   <p>Ciągi interpolacyjne dla \(H^\infty\) wykorzystywane są w&nbsp;badaniu widm, a&nbsp;operatory złożenia badane są na przestrzeniach Hardy’ego na obszarach.</p>
 </aside>
 </section>
@@ -166,7 +167,11 @@
 <aside class="notes">
   <p><strong>Slajd 4/18 · Podobieństwa i różnice</strong></p>
   <p><strong>Czas:</strong> 1:00 · <strong>na zegarze:</strong> 2:45–3:45</p>
-  <p>Tutaj przedstawiam wspólne cechy i&nbsp;różnice między badanymi przestrzeniami.</p>
+  <p>Tutaj przedstawiam wspólne cechy i&nbsp;różnice między badanymi przestrzeniami. Z&nbsp;tabeli omawiam trzy wiersze: funkcjonały ewaluacji, ograniczoność operatora złożenia i&nbsp;multiplikatory.</p>
+  <p><strong>Funkcjonały ewaluacji.</strong> Norma \(\delta_z\) mówi, jak szybko funkcje z&nbsp;przestrzeni mogą rosnąć przy brzegu: w&nbsp;\(HX\) jak \(1/\phi_X(1-|z|)\), dla \(H^p\) jak \((1-|z|^2)^{-1/p}\), w&nbsp;\(\mathcal D\) i&nbsp;\(\mathcal B\) tylko logarytmicznie.</p>
+  <p><strong>Ograniczoność operatora złożenia.</strong> Na \(HX\) i&nbsp;\(\mathcal B\) każdy operator złożenia jest ograniczony, na \(\mathcal D\) nie: jeśli \(\varphi\) jest funkcją wewnętrzną, która nie jest skończonym iloczynem Blaschkego, to \(\varphi=C_\varphi(z)\notin\mathcal D\). Na \(\mathcal B\) wynika to z&nbsp;lematu Schwarza–Picka. Na \(H^1\) i&nbsp;\(H^\infty\) – z&nbsp;zasady podporządkowania Littlewooda; para \((H^1,H^\infty)\) jest \(K\)-domknięta w&nbsp;\((L^1,L^\infty)\) (Jones), a&nbsp;przestrzeń symetryczna z&nbsp;własnością Fatou jest postaci \(K_\Phi(L^1,L^\infty)\), więc \(HX=K_\Phi(H^1,H^\infty)\) i&nbsp;\(C_\varphi\) jest ograniczony na \(HX\).</p>
+  <p><strong>Multiplikatory.</strong> Na \(HX\) multiplikatorami są wszystkie funkcje z&nbsp;\(H^\infty\), z&nbsp;normą \(\|u\|_\infty\). Na \(\mathcal D\) i&nbsp;\(\mathcal B\) mnożenie zmienia pochodną, więc potrzebny jest dodatkowy warunek na \(u'\): dla \(\mathcal B\) \(\sup_z(1-|z|^2)|u'(z)|\log\frac{e}{1-|z|^2}&lt;\infty\) (Arazy, Brown–Shields), dla \(\mathcal D\) – \(|u'|^2\,dA\) jest miarą Carlesona dla \(\mathcal D\) (Stegenga).</p>
+  <p>Wiersz „norma”: \(\|f\|_{HX}=\|f^*\|_X\) dla \(X\) z&nbsp;własnością Fatou; ogólnie \(\|f\|_{HX}=\|f^*\|_{X''}\).</p>
 </aside>
 </section>
 
@@ -408,7 +413,7 @@
     <div class="thm enter">
       <div class="thm-head"><span class="thm-label">Zagadnienia</span></div>
       <ul class="gold-list">
-        <li>widma i&nbsp;promień spektralny odwracalnych \(uC_\varphi\) dla automorfizmów eliptycznych, parabolicznych i&nbsp;hiperbolicznych na \(\mathcal B\), \(\mathcal D\) i&nbsp;\(HX\)</li>
+        <li>widma i&nbsp;promień spektralny odwracalnych \(uC_\varphi\) dla automorfizmów eliptycznych, parabolicznych i&nbsp;hiperbolicznych na \(\mathcal B\), \(\mathcal D\) <span class="nowrap">i \(HX\)</span></li>
         <li>porządkowa ograniczoność i&nbsp;\(p\)-sumowalność operatora złożenia \(C_\varphi\) na \(HX\)</li>
         <li>podprzestrzenie niezmiennicze operatora przesunięcia \(S=uC_\varphi\), \(u(z)=z\), \(\varphi=\mathrm{id}\), na <span class="nowrap">\(HX\):</span> twierdzenie typu Beurlinga</li>
         <li>jednostajnie asymptotyczne operatory Toeplitza wśród \(uC_\varphi\) na \(HX\)</li>
@@ -542,7 +547,7 @@
       <p>Niech \(X\subset L^0(\mathbb T)\), \(X\ne L^\infty(\mathbb T)\), będzie maksymalną i&nbsp;symetryczną przestrzenią z&nbsp;funkcją fundamentalną \(\phi_X\), niech \(Y\subset L^0(\mathbb T)\) będzie kratą Banacha i&nbsp;niech <span class="nowrap">\(\varphi\in H(\mathbb D)\), \(\varphi(\mathbb D)\subseteq\mathbb D\)</span>. Następujące warunki są równoważne:</p>
       <ol class="equiv-list">
         <li><span>operator \(\widetilde C_\varphi\colon HX\to Y\) jest porządkowo ograniczony,</span></li>
-        <li><span>\(1/\phi_X(1-|\widetilde\varphi|)\in Y\).</span></li>
+        <li><span>\(1/\phi_X(1-|\varphi^*|)\in Y\).</span></li>
       </ol>
     </div>
     <div class="thm enter">
@@ -551,7 +556,7 @@
       <ol class="equiv-list">
         <li><span>operator \(\widetilde C_\varphi\) jest porządkowo ograniczony,</span></li>
         <li><span>operator \(\widetilde C_\varphi\) jest \(p\)-sumujący,</span></li>
-        <li><span>\((1-|\widetilde\varphi|)^{-1}\in L^1(\mathbb T)\).</span></li>
+        <li><span>\((1-|\varphi^*|)^{-1}\in L^1(\mathbb T)\).</span></li>
       </ol>
     </div>
     <div class="thm enter">
@@ -568,9 +573,9 @@
 <aside class="notes">
   <p><strong>Slajd 13/18 · Absolutnie sumujące operatory złożenia</strong></p>
   <p><strong>Czas:</strong> 1:15 · <strong>na zegarze:</strong> 12:55–14:10</p>
-  <p><strong>Porządkowa ograniczoność.</strong> W&nbsp;\(HX\) nie ma naturalnego porządku, ale gdy \(X\) ma własność Fatou, \(f\mapsto\widetilde f\) (granice radialne) jest izometrią \(HX\) na podprzestrzeń \(\widetilde{HX}\subset X\); stąd operator \(\widetilde C_\varphi f=\widetilde{C_\varphi f}\) o&nbsp;wartościach w&nbsp;kracie. Operator \(T\colon X\to Y\) o&nbsp;wartościach w&nbsp;kracie Banacha \(Y\) jest porządkowo ograniczony, gdy istnieje \(y\in Y\), \(y\geqslant0\), że \(|Tx|\leqslant y\) dla wszystkich \(x\) z&nbsp;kuli jednostkowej \(B_X\), tzn. obraz kuli leży w&nbsp;przedziale porządkowym \([-y,y]\).</p>
+  <p><strong>Porządkowa ograniczoność.</strong> W&nbsp;\(HX\) nie ma naturalnego porządku, ale gdy \(X\) ma własność Fatou, \(f\mapsto f^*\) (granice radialne) jest izometrią \(HX\) na podprzestrzeń \(\{f^*:f\in HX\}\subset X\); stąd operator \(\widetilde C_\varphi f=(C_\varphi f)^*\) o&nbsp;wartościach w&nbsp;kracie. Operator \(T\colon X\to Y\) o&nbsp;wartościach w&nbsp;kracie Banacha \(Y\) jest porządkowo ograniczony, gdy istnieje \(y\in Y\), \(y\geqslant0\), że \(|Tx|\leqslant y\) dla wszystkich \(x\) z&nbsp;kuli jednostkowej \(B_X\), tzn. obraz kuli leży w&nbsp;przedziale porządkowym \([-y,y]\).</p>
   <p><strong>Absolutna \(p\)-sumowalność.</strong> Operator jest absolutnie \(p\)-sumujący, gdy przeprowadza ciągi słabo \(p\)-sumowalne na ciągi \(p\)-sumowalne w&nbsp;normie: z&nbsp;\(\sum_n|x^*(x_n)|^p&lt;\infty\) dla każdego \(x^*\in X^*\) wynika \(\sum_n\|Tx_n\|^p&lt;\infty\).</p>
-  <p><strong>Funkcja fundamentalna.</strong> Dla przestrzeni symetrycznej \(X\): \(\phi_X(t)=\|\chi_A\|_X\), gdzie \(m(A)=t\). Dla \(L^p\): \(\phi_{L^p}(t)=t^{1/p}\); dla przestrzeni Orlicza \(L^\phi\) z&nbsp;normą Luxemburga: \(\phi_{L^\phi}(t)=1/\phi^{-1}(1/t)\). Dla \(X=Y=L^p\) warunek \(1/\phi_X(1-|\widetilde\varphi|)\in Y\) daje \((1-|\widetilde\varphi|)^{-1}\in L^1\).</p>
+  <p><strong>Funkcja fundamentalna.</strong> Dla przestrzeni symetrycznej \(X\): \(\phi_X(t)=\|\chi_A\|_X\), gdzie \(m(A)=t\). Dla \(L^p\): \(\phi_{L^p}(t)=t^{1/p}\); dla przestrzeni Orlicza \(L^\phi\) z&nbsp;normą Luxemburga: \(\phi_{L^\phi}(t)=1/\phi^{-1}(1/t)\). Dla \(X=Y=L^p\) warunek \(1/\phi_X(1-|\varphi^*|)\in Y\) daje \((1-|\varphi^*|)^{-1}\in L^1\).</p>
   <p>Inspiracja: Shapiro i&nbsp;Taylor (\(p\)-sumujące \(C_\varphi\) na \(H^p\)), Hunziker i&nbsp;Jarchow, Jarchow, Domenig, Lefèvre, Li, Queffélec, Rodríguez-Piazza. Najogólniejszy wynik o&nbsp;porządkowej ograniczoności dotyczy przestrzeni wzrostu \(X_\rho\) [4, Thm.&nbsp;3.4].</p>
 </aside>
 </section>
@@ -641,8 +646,8 @@
     </div>
     <div class="stack toeplitz-right">
       <div class="thm enter">
-        <div class="thm-head"><span class="thm-label">Barría–Halmos</span><span class="thm-ref">1982</span></div>
-        <p>Operator ograniczony \(T\colon H^2\to H^2\) jest jednostajnie asymptotycznym operatorem Toeplitza, gdy \(\lim_{n\to\infty}\|S^{*n}TS^n-A\|=0\) dla pewnego ograniczonego \(A\colon H^2\to H^2\).</p>
+        <div class="thm-head"><span class="thm-label">Barría–Halmos; Feintuch</span><span class="thm-ref">1982, 1989</span></div>
+        <p>Operator ograniczony \(T\colon H^2\to H^2\) jest asymptotycznym operatorem Toeplitza, gdy ciąg \((S^{*n}TS^n)\) jest mocno zbieżny (Barría, Halmos), i&nbsp;jednostajnie asymptotycznym operatorem Toeplitza, gdy jest zbieżny w&nbsp;normie (Feintuch).</p>
       </div>
       <figure class="figure enter">
         <svg class="anim" data-anim="toeplitz-matrix" viewBox="0 0 434 248" role="img" aria-label="Fragment nieskończonej macierzy operatora Toeplitza T_a; złota ramka 5 na 5 przesuwa się wzdłuż głównej przekątnej, a jej powiększona zawartość pozostaje taka sama, co ilustruje równość S*T_aS = T_a"></svg>
@@ -658,7 +663,7 @@
 <aside class="notes">
   <p><strong>Slajd 15/18 · Asymptotyczne operatory Toeplitza</strong></p>
   <p><strong>Czas:</strong> 1:25 · <strong>na zegarze:</strong> 15:05–16:30</p>
-  <p>Definicja Barríi i&nbsp;Halmosa używa \(S\) i&nbsp;\(S^*\), więc struktury hilbertowskiej. Na \(HX\) zastępujemy \(S^*\) przesunięciem wstecz \(B\); definicja jest nowa także dla \(H^p\), \(p\ne2\). Potrzebna była wersja twierdzenia Feintucha: w&nbsp;klasie przestrzeni dopuszczalnych jednostajnie asymptotyczne operatory Toeplitza to zwarte zaburzenia operatorów Toeplitza.</p>
+  <p>Barría i&nbsp;Halmos (1982) wprowadzili asymptotyczne operatory Toeplitza: ciąg \((S^{*n}TS^n)\) jest mocno zbieżny. Wersje jednostajną (zbieżność w&nbsp;normie) i&nbsp;słabą zdefiniował Feintuch (1989); udowodnił też, że jednostajnie asymptotyczne operatory Toeplitza na \(H^2\) to zwarte zaburzenia operatorów Toeplitza. Obie definicje używają \(S\) i&nbsp;\(S^*\), więc struktury hilbertowskiej. Na \(HX\) zastępujemy \(S^*\) przesunięciem wstecz \(B\); definicja jest nowa także dla \(H^p\), \(p\ne2\). Potrzebna była wersja twierdzenia Feintucha: w&nbsp;klasie przestrzeni dopuszczalnych jednostajnie asymptotyczne operatory Toeplitza to zwarte zaburzenia operatorów Toeplitza.</p>
   <p><strong>Przestrzeń dopuszczalna.</strong> Przestrzeń symetryczna \(X\) na \(\mathbb T\) jest dopuszczalna, gdy ma własność Fatou, \(X\) i&nbsp;\(X^\times\) są porządkowo ciągłe (więc ośrodkowe), a&nbsp;\(X\) jest przestrzenią interpolacyjną między \(L^p\) i&nbsp;\(L^q\) dla pewnych \(p,q\in(1,\infty)\). Wtedy wielomiany są gęste w&nbsp;\(HX\), \(\|f_r-f\|_{HX}\to0\), projekcja Riesza jest ograniczona, \((z^n)\) jest bazą \(HX\), a&nbsp;\(X^\times\) też jest dopuszczalna. Przykłady: \(L^p\), \(L^{p,q}\) dla \(1&lt;p,q&lt;\infty\).</p>
   <p><strong>Klasyczna własność.</strong> Na \(H^2\): \(Sf(z)=zf(z)\), \(T_a\) – operator Toeplitza z&nbsp;symbolem \(a\in L^\infty(\mathbb T)\), \((T_a)_{ij}=\widehat a(i-j)\) w&nbsp;bazie \(e_j=z^j\). Wtedy \(S^*T_aS=T_a\), bo \(\langle S^*T_aSe_j,e_i\rangle=\langle T_ae_{j+1},e_{i+1}\rangle=\widehat a\bigl((i+1)-(j+1)\bigr)=\widehat a(i-j)\). Twierdzenie Browna–Halmosa: ograniczony \(T\) na \(H^2\) jest operatorem Toeplitza wtedy i&nbsp;tylko wtedy, gdy \(S^*TS=T\).</p>
   <p>Wcześniej: Nazarov i&nbsp;Shapiro (\(C_\varphi\) na \(H^2\)), Ohno (wersje wagowe). W&nbsp;pracy także średnia, silna i&nbsp;słaba asymptotyczność.</p>
@@ -732,7 +737,7 @@
       </div>
       <div class="thm enter">
         <div class="thm-head"><span class="thm-label">Twierdzenie</span></div>
-        <p class="small">Niech \(\mu\) będzie bezatomową miarą probabilistyczną na \(\Omega\), \(X(\Omega,\mu)\) maksymalną przestrzenią symetryczną, a&nbsp;\(\phi_X\) funkcją regularną. Równoważne są:</p>
+        <p class="small">Niech \(\mu\) będzie bezatomową miarą probabilistyczną na \(\Omega\), \(X(\Omega,\mu)\) maksymalną przestrzenią symetryczną, <span class="nowrap">a \(\phi_X\)</span> funkcją regularną. Równoważne są:</p>
         <ol class="equiv-list small">
           <li><span>\(\mu\) jest miarą Carlesona na \(\Omega\),</span></li>
           <li><span>\(j_\mu\colon HX(\Omega)\to X(\Omega,\mu)\) jest ograniczony,</span></li>
@@ -751,7 +756,7 @@
         <p class="small">Niech \(X\neq L^\infty\) będzie maksymalną przestrzenią symetryczną na \([0,1)\), \(\varphi\in H(\Omega)\), \(\varphi(\Omega)\subseteq\Omega\). Równoważne są:</p>
         <ol class="equiv-list small">
           <li><span>operator \(\widetilde C_\varphi\colon HX(\Omega)\to HX(\partial\Omega)\) jest porządkowo ograniczony,</span></li>
-          <li><span>\(\operatorname{dist}(\widetilde\varphi,\partial\Omega)&gt;0\) \(\omega_z\)-prawie wszędzie oraz \(1/\phi_X\bigl(\operatorname{dist}(\widetilde\varphi,\partial\Omega)\bigr)\in X(\partial\Omega,\omega_z)\).</span></li>
+          <li><span>\(\operatorname{dist}(\varphi^*,\partial\Omega)&gt;0\) \(\omega_z\)-prawie wszędzie oraz \(1/\phi_X\bigl(\operatorname{dist}(\varphi^*,\partial\Omega)\bigr)\in X(\partial\Omega,\omega_z)\).</span></li>
         </ol>
       </div>
     </div>
@@ -766,7 +771,7 @@
   <p>Twierdzenie w&nbsp;lewej kolumnie dowodzimy przez interpolację, bez powtarzania dowodu Qiu.</p>
   <p><strong>Przykład a&nbsp;twierdzenie Qiu.</strong> Twierdzenie Qiu przenosi miarę z&nbsp;\(\Omega\) na dysk. O&nbsp;kierunku odwrotnym nic nie mówi: miara Carlesona \(\mu\) na \(\overline{\mathbb D}\) przeniesiona na \(\Omega\) przez \(\eta_i^{-1}\) nie musi być miarą Carlesona na \(\Omega\). Pokazuje to przykład w&nbsp;prawej kolumnie – żadna z&nbsp;miar \(\mu\circ\eta_i^{-1}\), \(i=0,1,2\), nie jest miarą Carlesona na \(\Omega\). Odpowiedniość między miarami Carlesona na \(\mathbb D\) i&nbsp;na \(\Omega\) daje dopiero miara \(\widetilde\mu\) z&nbsp;twierdzenia w&nbsp;lewej kolumnie.</p>
   <p><strong>To nie jest kontrprzykład do twierdzenia Qiu.</strong> Dla \(\lambda=\mu\circ\eta_1^{-1}\) obie strony równoważności są fałszywe: \(\lambda\) nie jest miarą Carlesona na \(\Omega\), a&nbsp;\(\lambda\circ\eta_0=\lambda\) nie jest miarą Carlesona na \(\mathbb D\) (osobliwość w&nbsp;punkcie \(1\)). Autoreferat (s.&nbsp;21) i&nbsp;recenzja Wojciechowskiego mówią o&nbsp;„kontrprzykładzie” do twierdzenia Qiu. Gdyby padło pytanie: to sformułowanie jest nieprecyzyjne – przykład nie podważa twierdzenia Qiu, pokazuje tylko, że nie przenosi ono miar Carlesona z&nbsp;dysku na obszar.</p>
-  <p>Operatory złożenia: \(C_\varphi\) jest ograniczony na \(HX(\Omega)\) dla każdej przestrzeni symetrycznej \(X\) (nierówność Harnacka dla \(H^1(\Omega)\), potem interpolacja). \(\widetilde C_\varphi f=(C_\varphi f)^\sim\) – funkcja brzegowa, \(HX(\partial\Omega)=\{\widetilde f:f\in HX(\Omega)\}\subset X(\partial\Omega,\omega_z)\), jak na slajdzie 13 dla dysku. Wcześniej: Boyd, Fisher i&nbsp;Shapiro, Tran (\(H^p(\Omega)\)), Rzeczkowski (Hardy–Orlicz).</p>
+  <p>Operatory złożenia: \(C_\varphi\) jest ograniczony na \(HX(\Omega)\) dla każdej przestrzeni symetrycznej \(X\) (nierówność Harnacka dla \(H^1(\Omega)\), potem interpolacja). \(\widetilde C_\varphi f=(C_\varphi f)^*\) – funkcja brzegowa, \(HX(\partial\Omega)=\{f^*:f\in HX(\Omega)\}\subset X(\partial\Omega,\omega_z)\), jak na slajdzie 13 dla dysku. Wcześniej: Boyd, Fisher i&nbsp;Shapiro, Tran (\(H^p(\Omega)\)), Rzeczkowski (Hardy–Orlicz).</p>
 </aside>
 </section>
 
@@ -796,13 +801,13 @@
         <ul class="gold-list">
           <li>porządkowa ograniczoność i&nbsp;absolutna sumowalność \(\widetilde C_\varphi\)</li>
           <li>twierdzenie Beurlinga dla \(HX\)</li>
-          <li>\(uC_\varphi\) jest jednostajnie asymptotycznym operatorem Toeplitza \(\iff\) jest zwarty lub \(\varphi=\mathrm{id}\)</li>
+          <li>\(uC_\varphi\) jest jednostajnie asymptotycznym operatorem Toeplitza wtedy i&nbsp;tylko wtedy, gdy jest zwarty lub \(\varphi=\mathrm{id}\)</li>
         </ul>
       </div>
       <div class="thm enter">
         <div class="thm-head"><span class="thm-label">Obszary kołowe</span></div>
         <ul class="gold-list">
-          <li>\(HX(\Omega)\cong HX(E_0)\oplus HX_0(E_1)\oplus\dots\oplus HX_0(E_m)\)</li>
+          <li>\(HX(\Omega)\cong HX(E_0)\oplus\bigoplus_{k=1}^m HX_0(E_k)\)</li>
           <li>miary Carlesona na \(\Omega\) a&nbsp;ograniczoność \(HX(\Omega)\hookrightarrow X(\Omega,\mu)\)</li>
         </ul>
       </div>
@@ -814,7 +819,7 @@
 <aside class="notes">
   <p><strong>Slajd 18/18 · Podsumowanie</strong></p>
   <p><strong>Czas:</strong> 0:50 · <strong>na zegarze:</strong> 18:45–19:35 (zapas ok. 0:25 do 20:00)</p>
-  <p>Wszystkie te wyniki łączy jedno pytanie: które własności klasycznych przestrzeni \(H^p\) zależą od wykładnika \(p\), a&nbsp;które od struktury przestrzeni \(X\). Czasem odpowiedź nie zależy od \(X\): ciągi interpolacyjne są te same dla wszystkich przestrzeni interpolacyjnych między \(L^p\) i&nbsp;\(L^q\), a&nbsp;miary Carlesona – dla każdej \(HX\) z&nbsp;regularną funkcją fundamentalną. Czasem \(X\) wchodzi wprost do warunku, jak funkcja fundamentalna \(\phi_X\) w&nbsp;opisie porządkowo ograniczonych operatorów złożenia.</p>
+  <p>Wszystkie te wyniki łączy jedno pytanie: które własności klasycznych przestrzeni \(H^p\) zależą od wykładnika \(p\), a&nbsp;które od struktury przestrzeni \(X\). Czasem odpowiedź nie zależy od \(X\): ciągi interpolacyjne są te same dla wszystkich przestrzeni \(F(L^p,L^q)\), gdy funktor \(F\) ma funktor dualny w&nbsp;sensie Köthego – m.in. dla metody rzeczywistej, \(K\)- i&nbsp;\(J\)-metody – a&nbsp;miary Carlesona – dla każdej \(HX\) z&nbsp;regularną funkcją fundamentalną. Czasem \(X\) wchodzi wprost do warunku, jak funkcja fundamentalna \(\phi_X\) w&nbsp;opisie porządkowo ograniczonych operatorów złożenia.</p>
   <p>Narzędzia są trzy. Interpolacja operatorów przenosi wyniki znane dla \(H^\infty\) i&nbsp;\(H^p\) na \(HX\) – tak dostajemy opis ciągów interpolacyjnych, nowy dowód twierdzenia Shapiro–Shieldsa i&nbsp;miary Carlesona na obszarach kołowych. Geometria przestrzeni Banacha – jednostajna wypukłość w&nbsp;twierdzeniu Beurlinga, struktura kratowa, porządkowa ograniczoność i&nbsp;absolutna sumowalność – pokazuje, jak przestrzeń \(X\) wpływa na własności operatorów. Teoria funkcji holomorficznych – twierdzenie Carlesona, punkty stałe automorfizmów w&nbsp;opisie widm, miara harmoniczna na obszarach kołowych – daje klasyczne wyniki, od których zaczynamy.</p>
   <p>Na tym kończę przegląd wyników.</p>
 </aside>

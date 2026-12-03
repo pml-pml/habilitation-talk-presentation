@@ -981,6 +981,11 @@ html, body {
 .reveal .split--dual .figure { display: flex; flex-direction: column; justify-content: center; }
 /* Złote kreski nad kartami: 1/2 i cała szerokość. */
 .reveal .split--dual .stack > .thm:nth-child(1)::before { width: calc((100% - 44px) / 2); }
+.reveal .split--dual .figure { position: relative; }
+.reveal .split--dual .figure::before {
+  content: ""; position: absolute; top: 0; left: 22px; width: calc(100% - 44px); height: 3px;
+  border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--gold), var(--gold-2));
+}
 
 /* ---------- Slajd 16: obszary kołowe ---------- */
 /* Okno animacji po prawej, na wysokość kart; rysunek wyśrodkowany w pionie. */
