@@ -773,7 +773,7 @@
     };
   };
 
-  /* ---------------- slajd 13: jednostajna wypukłość kuli ℓ^{3/2} ---------------- */
+  /* ---------------- slajd 15: jednostajna wypukłość kuli ℓ^{3/2} ---------------- */
 
   // Kula jednostkowa ℓ^{3/2} w ℝ²; cięciwy o długości (w tej normie) co najmniej ε,
   // ich środki leżą w kuli (1 − δ)B, δ = δ(ε) — moduł wypukłości liczony numerycznie.
@@ -886,7 +886,7 @@
     };
   };
 
-  /* ---------------- slajd 14: macierz Toeplitza, S*T_aS = T_a ---------------- */
+  /* ---------------- slajd 16: macierz Toeplitza, S*T_aS = T_a ---------------- */
 
   factories['toeplitz-matrix'] = function (root) {
     // Symbol a(e^{it}) = 0,9 + 0,72e^{it} − 0,48e^{−it} + 0,34e^{2it} + 0,20e^{−2it} + 0,22e^{3it} + 0,14e^{−3it}
@@ -1097,20 +1097,24 @@
 
   /* ---------------- slajd 13: widma na przestrzeniach Hardy’ego, Dirichleta i Blocha ---------------- */
 
-  // Trzy kolumny (data-type: elliptic, parabolic, hyperbolic). U góry orbita φ_n(z_0) na tle siatki
-  // obrazów okręgów i promieni, u dołu płaszczyzna λ we wspólnej skali (okrąg jednostkowy kropkowany).
+  // Trzy kolumny (data-type: elliptic, parabolic, hyperbolic), odkrywane kolejno: każda następna
+  // pojawia się, gdy poprzednia skończy animację. U góry orbita φ_n(z_0) na tle siatki obrazów okręgów
+  // i promieni, u dołu płaszczyzna λ we wspólnej skali (okrąg jednostkowy kropkowany). Animacja nie jest
+  // powtarzana; po ok. 58 s zostaje stan końcowy.
   // Eliptyczny: a ≈ −0,19 + 0,16i (jak na slajdzie 10), φ'(a) = e^{2πiα}, α = (√5 − 1)/2, u(a) = 0,8;
   //   punkty λ_n = u(a)φ'(a)^n pojawiają się razem z φ_n(z_0) i wypełniają okrąg |λ| = |u(a)|.
   // Paraboliczny: a = 1, φ = C^{-1}(C(z) + 0,9i), C(z) = (1 + z)/(1 − z), u(z) = 0,85 + 0,35z;
-  //   pierścień o promieniu ρ_n = |u_(n)(0)|^{1/n} zbiega do |u(a)| = 1,2.
+  //   okrąg o promieniu ρ_n = |u_(n)(0)|^{1/n} zbiega do |u(a)| = 1,2 (n przyspiesza do 1000).
   // Hiperboliczny: φ(z) = (z + q)/(1 + qz), q = 0,3, a = 1 (przyciągający), b = −1, u(z) = 1 + 0,25z;
-  //   pierścienie z orbit w przód i wstecz zbiegają do |u(a)| = 1,25 i |u(b)| = 0,75 (ℬ, 𝒟),
-  //   potem pierścień dla H^p: r_+ = |u(a)|φ'(a)^{−1/p}, r_− = |u(b)|φ'(b)^{−1/p}, p od 12 do 2.
+  //   okręgi ze średnich geometrycznych wzdłuż orbit w przód i wstecz zbiegają do |u(a)| = 1,25
+  //   i |u(b)| = 0,75 (ℬ, 𝒟), potem pierścień dla H^p: r_+ = |u(a)|φ'(a)^{−1/p}, r_− = |u(b)|φ'(b)^{−1/p},
+  //   p od 12 do 2.
+  const SPEC = { elliptic: 0, parabolic: 17, hyperbolic: 34.6, end: 58 };
   factories['spectrum-summary'] = function (root) {
     const type = root.getAttribute('data-type');
     const C = { ink: '#0d2846', circle: '#638A9E', ray: '#668397', gold: '#C49A5A', rep: '#AA765E', blue: '#2E708F', paper: '#fffefa' };
-    const cx = 180, cy = 112, R = 98;   // dysk
-    const lx = 180, ly = 338, S = 58;   // płaszczyzna λ: S px na jednostkę
+    const cx = 180, cy = 104, R = 92;   // dysk
+    const lx = 180, ly = 302, S = 50;   // płaszczyzna λ: S px na jednostkę
     const D = w => [cx + R * w[0], cy - R * w[1]];
     const cadd = (a, b) => [a[0] + b[0], a[1] + b[1]], csub = (a, b) => [a[0] - b[0], a[1] - b[1]];
     const cexp = t => [Math.cos(t), Math.sin(t)];
@@ -1132,25 +1136,25 @@
     const range = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
     const cay = w => cdiv(csub(w, [1, 0]), cadd(w, [1, 0]));   // C^{-1}: prawa półpłaszczyzna → 𝔻
     let orbit, orbitCurve, fixed;
+    const th = -2 * Math.PI * (3 - Math.sqrt(5)) / 2;          // e^{iθ} = e^{2πiα}, obrót o −137,5°
     if (type === 'elliptic') {
       const A = [-0.19, 0.16], M = z => cdiv(csub(A, z), csub([1, 0], cmul([A[0], -A[1]], z)));
-      const th = Math.PI * (Math.sqrt(5) - 1);
       [0.21, 0.38, 0.55, 0.72, 0.87].forEach(r => gline(range(120, s => M(cmul([r, 0], cexp(TAU * s))))));
       for (let k = 0; k < 12; k++) gline(range(60, s => M(cmul([0.006 + 0.9 * s, 0], cexp(k * TAU / 12)))), true);
-      orbit = n => M(cmul([0.62, 0], cexp(n * th)));
+      orbit = x => M(cmul([0.62, 0], cexp(x * th)));
       orbitCurve = range(120, s => M(cmul([0.62, 0], cexp(TAU * s))));
       fixed = [[A, 'a', false]];
     } else if (type === 'parabolic') {
       [0.25, 0.6, 1.5, 4].forEach(c => gline(range(1600, s => cay([c, 12 * Math.sinh(6 * (s - 0.5))]))));
       [-3, -1.2, 0, 1.2, 3].forEach(d => gline(range(900, s => cay([Math.expm1(7 * s), d])), true));
-      orbit = n => cay([1, 0.9 * n]);
+      orbit = x => cay([1, 0.9 * x]);
       orbitCurve = range(1600, s => cay([1, 30 * Math.sinh(6 * (s - 0.5))]));
       fixed = [[[1, 0], 'a', false]];
     } else {
       const K = 1.3 / 0.7, w0 = cdiv([1, 0.35], [1, -0.35]);
       [-1.15, -0.6, 0.6, 1.15].forEach(b => gline(range(900, s => cay(cmul([Math.exp(10 * (s - 0.5)), 0], cexp(b))))));
       [0.3, 0.6, 1, 1.7, 3.3].forEach(r => gline(range(600, s => cay(cmul([r, 0], cexp(Math.PI * (s - 0.5))))), true));
-      orbit = n => cay(cmul([Math.pow(K, n), 0], w0));
+      orbit = x => cay(cmul([Math.pow(K, x), 0], w0));
       orbitCurve = range(900, s => cay(cmul([Math.exp(10 * (s - 0.5)), 0], cexp(Math.atan2(w0[1], w0[0])))));
       fixed = [[[1, 0], 'a', false], [[-1, 0], 'b', true]];
     }
@@ -1164,95 +1168,140 @@
       const t = svg('text', { x: f1(out ? x + 14 * w[0] : x - 12), y: f1(out ? y + 5 : y - 11), class: 'mth', 'font-size': 17, 'text-anchor': 'middle' }, root);
       t.textContent = lab;
     });
+    const movTop = svg('g', {}, root);
 
     // Płaszczyzna λ: osie, okrąg jednostkowy, podziałka 1.
-    svg('path', { d: 'M' + (lx - 168) + ' ' + ly + 'H' + (lx + 168) + 'M' + lx + ' ' + (ly - 106) + 'V' + (ly + 106), class: 'axis', 'stroke-width': 1 }, root);
+    svg('path', { d: 'M' + (lx - 150) + ' ' + ly + 'H' + (lx + 150) + 'M' + lx + ' ' + (ly - 92) + 'V' + (ly + 92), class: 'axis', 'stroke-width': 1 }, root);
     svg('path', { d: circlePath(lx, ly, S), fill: 'none', stroke: C.ink, 'stroke-opacity': 0.4, 'stroke-width': 1, 'stroke-dasharray': '1.5 4' }, root);
     svg('text', { x: lx + S + 3, y: ly + 15, class: 'lbl', 'font-size': 13 }, root).textContent = '1';
     const ring = (r, attrs) => svg('path', Object.assign({ d: circlePath(lx, ly, Math.max(0.5, r * S)), fill: 'none' }, attrs), root);
     const annulus = (r1, r2, attrs) => svg('path', Object.assign({ d: circlePath(lx, ly, r2 * S) + circlePath(lx, ly, r1 * S), 'fill-rule': 'evenodd', stroke: 'none' }, attrs), root);
+    // Okrąg docelowy: przerywany od początku, na końcu rysowany ciągłą linią.
+    const target = r => {
+      ring(r, { stroke: C.gold, 'stroke-width': 1, 'stroke-dasharray': '3 4', opacity: 0.8 });
+      const e = ring(r, { stroke: C.gold, 'stroke-width': 2.6, pathLength: 100, 'stroke-dasharray': '100 100', 'stroke-dashoffset': 100 });
+      return s => e.setAttribute('stroke-dashoffset', f1(100 * (1 - s)));
+    };
     const dotsLow = svg('g', {}, root);
-    const dot = (g, x, y, r, col) => svg('circle', { cx: f1(x), cy: f1(y), r, fill: col, stroke: C.paper, 'stroke-width': r > 3 ? 1.6 : 1 }, g);
+    const movLow = svg('g', {}, root);
+    const dot = (g, x, y, r, col) => svg('circle', { cx: f1(x), cy: f1(y), r, fill: col, stroke: C.paper, 'stroke-width': r > 3 ? 1.6 : 1, opacity: 0 }, g);
+    const marker = (g, col) => dot(g, 0, 0, 4.6, col);
+    const place = (e, x, y, a) => set(e, { cx: f1(x), cy: f1(y), opacity: a.toFixed(2) });
+
+    // Przyspieszający licznik: x(τ) = 1 + A(e^{τ/c} − 1), na początku 2 kroki na sekundę, x(T) = X.
+    const accel = (T, X) => {
+      let lo = 0.2, hi = 20;
+      for (let i = 0; i < 60; i++) { const c = (lo + hi) / 2; if (2 * c * Math.expm1(T / c) > X - 1) lo = c; else hi = c; }
+      const c = (lo + hi) / 2;
+      return tau => tau <= 0 ? 1 : tau >= T ? X : 1 + 2 * c * Math.expm1(tau / c);
+    };
+    // Średnia geometryczna |u| wzdłuż orbity dla niecałkowitego x (interpolacja sum logarytmów).
+    const means = (f, X) => {
+      const L = [0];
+      for (let k = 0; k < X + 1; k++) L.push(L[k] + Math.log(f(k)));
+      return x => { const n = Math.floor(x), s = x - n; return Math.exp((L[n] + s * (L[n + 1] - L[n])) / x); };
+    };
 
     const oN = output(root, 'n'), oR = output(root, 'rho'), oP = output(root, 'p');
-    const CYCLE = 20;
-    const prod = (f, n) => { let s = 0; for (let k = 0; k < n; k++) s += Math.log(f(k)); return n ? Math.exp(s / n) : 0; };
-
+    const start = SPEC[type];
     let draw;
     if (type === 'elliptic') {
-      const ua = 0.8, th = Math.PI * (Math.sqrt(5) - 1), N = 48, T0 = 0.8, DT = 0.25;
-      const target = ring(ua, { stroke: C.gold, 'stroke-width': 1, 'stroke-dasharray': '3 4' });
-      draw = u => {
-        const n = clamp(Math.floor((u - T0) / DT) + 1, 0, N);
-        dotsTop.textContent = ''; dotsLow.textContent = '';
-        for (let k = 0; k < n; k++) {
-          const last = k === n - 1 && n < N, [x, y] = D(orbit(k));
-          dot(dotsTop, x, y, last ? 4.6 : 2.8, last ? C.blue : C.gold);
-          dot(dotsLow, lx + S * ua * Math.cos(k * th), ly - S * ua * Math.sin(k * th), last ? 4.6 : 2.8, last ? C.blue : C.gold);
+      // x rośnie o 1 co 0,7 s: przejście 0,6 s (ease), krótki postój.
+      const ua = 0.8, N = 21, T0 = 1.0, DT = 0.7, TE = T0 + (N - 1) * DT;
+      const sweep = target(ua);
+      const top = [], low = [];
+      for (let k = 0; k < N; k++) {
+        let [x, y] = D(orbit(k)); top.push(dot(dotsTop, x, y, 2.8, C.gold));
+        low.push(dot(dotsLow, lx + S * ua * Math.cos(k * th), ly - S * ua * Math.sin(k * th), 2.8, C.gold));
+      }
+      const mT = marker(movTop, C.blue), mL = marker(movLow, C.blue);
+      draw = tau => {
+        const q = (tau - T0) / DT, k = clamp(Math.floor(q), 0, N - 1);
+        const x = tau < T0 ? 0 : tau >= TE ? N - 1 : k + ease(clamp((q - k) / 0.85));
+        for (let j = 0; j < N; j++) {
+          const o = (tau < T0 ? 0 : clamp((x - j) * 4 + 1)).toFixed(2);   // kropka pojawia się, gdy dochodzi do niej punkt
+          top[j].setAttribute('opacity', o); low[j].setAttribute('opacity', o);
         }
-        const full = u >= T0 + N * DT + 0.4;
-        set(target, { 'stroke-width': full ? 2.6 : 1, 'stroke-dasharray': full ? 'none' : '3 4' });
-        setText(oN, String(Math.max(0, n - 1)));
+        const a = clamp((tau - T0 + 0.5) / 0.5) * (1 - clamp((tau - TE - 1.6) / 0.6));
+        let [px, py] = D(orbit(x)); place(mT, px, py, a);
+        place(mL, lx + S * ua * Math.cos(x * th), ly - S * ua * Math.sin(x * th), a);
+        sweep(ease(clamp((tau - TE - 0.3) / 1.2)));
+        setText(oN, String(Math.round(x)));
       };
     } else if (type === 'parabolic') {
-      const u = z => cabs(cadd([0.85, 0], cmul([0.35, 0], z))), N = 40, T0 = 0.8, DT = 0.25;
-      const target = ring(1.2, { stroke: C.gold, 'stroke-width': 1, 'stroke-dasharray': '3 4' });
-      const rr = ring(1, { stroke: C.gold, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' });
-      draw = t => {
-        const n = clamp(Math.floor((t - T0) / DT) + 1, 0, N);
-        dotsTop.textContent = ''; dotsLow.textContent = '';
-        for (let k = 0; k < n; k++) { const [x, y] = D(orbit(k)); dot(dotsTop, x, y, k === n - 1 && n < N ? 4.6 : 2.8, k === n - 1 && n < N ? C.blue : C.gold); }
-        const rho = prod(k => u(orbit(k)), n), full = t >= T0 + N * DT + 0.6;
-        set(rr, { d: circlePath(lx, ly, Math.max(0.5, rho * S)), opacity: n && !full ? 1 : 0 });
-        if (n && !full) dot(dotsLow, lx + rho * S, ly, 4.2, C.blue);
-        set(target, { 'stroke-width': full ? 2.6 : 1, 'stroke-dasharray': full ? 'none' : '3 4' });
-        setText(oN, String(n)); setText(oR, n ? fmt(rho, 3) : '–');
+      const u = z => cabs(cadd([0.85, 0], cmul([0.35, 0], z))), X = 1000, KMAX = 60, T0 = 1.0, TP = 14;
+      const sweep = target(1.2), xOf = accel(TP, X), rho = means(k => u(orbit(k)), X);
+      const top = [];
+      for (let k = 0; k < KMAX; k++) { const [x, y] = D(orbit(k)); top.push(dot(dotsTop, x, y, 2.8, C.gold)); }
+      const rr = ring(0.85, { stroke: C.blue, 'stroke-width': 1.8 });
+      const mT = marker(movTop, C.blue), mL = marker(movLow, C.blue);
+      draw = tau => {
+        const x = xOf(tau - T0);                       // x punktów orbity φ_0(0), …, φ_{x−1}(0)
+        for (let j = 0; j < KMAX; j++) top[j].setAttribute('opacity', (tau < T0 ? 0 : clamp((x - 1 - j) * 4 + 1)).toFixed(2));
+        const r = rho(x), a = clamp((tau - T0 + 0.5) / 0.5) * (1 - clamp((tau - T0 - TP - 1.6) / 0.6));
+        let [px, py] = D(orbit(x - 1)); place(mT, px, py, a);
+        place(mL, lx + S * r, ly, a);
+        set(rr, { d: circlePath(lx, ly, r * S), opacity: a.toFixed(2) });
+        sweep(ease(clamp((tau - T0 - TP - 0.2) / 1.2)));
+        const n = Math.floor(x);
+        setText(oN, tau < T0 ? '–' : String(n)); setText(oR, tau < T0 ? '–' : fmt(rho(n), 3));
       };
     } else {
-      const u = z => cabs(cadd([1, 0], cmul([0.25, 0], z))), K = 1.3 / 0.7, N = 14, T0 = 0.8, DT = 0.45;
+      const u = z => cabs(cadd([1, 0], cmul([0.25, 0], z))), K = 1.3 / 0.7, X = 300, KMAX = 16, T0 = 1.0, TP = 12;
+      const xOf = accel(TP, X), pf = means(k => u(orbit(k)), X), pb = means(k => u(orbit(-k - 1)), X);
+      const TB = T0 + TP + 0.2, TH = TB + 1.8, TH1 = TH + 7;
       const bd = annulus(0.75, 1.25, { fill: C.gold, 'fill-opacity': 0.16 });
       const bdIn = ring(0.75, { stroke: C.gold, 'stroke-width': 1.6, 'stroke-dasharray': '4 3' });
       const bdOut = ring(1.25, { stroke: C.gold, 'stroke-width': 1.6, 'stroke-dasharray': '4 3' });
       const hp = annulus(0.75, 1.25, { fill: C.blue, 'fill-opacity': 0.1 });
       const hpIn = ring(0.75, { stroke: C.blue, 'stroke-width': 2 }), hpOut = ring(1.25, { stroke: C.blue, 'stroke-width': 2 });
-      const rf = ring(1, { stroke: C.gold, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' });
-      const rb = ring(1, { stroke: C.rep, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' });
-      const TB = T0 + N * DT + 0.6, TH = TB + 1.4, TH1 = TH + 6;
-      draw = t => {
-        const n = clamp(Math.floor((t - T0) / DT) + 1, 0, N);
-        dotsTop.textContent = '';
-        for (let k = 0; k < n; k++) {
-          const last = k === n - 1 && n < N;
-          let [x, y] = D(orbit(k)); dot(dotsTop, x, y, last ? 4.6 : 2.8, C.gold);
-          [x, y] = D(orbit(-k - 1)); dot(dotsTop, x, y, last ? 4.6 : 2.8, C.rep);
+      const rf = ring(1, { stroke: C.gold, 'stroke-width': 1.8 }), rb = ring(1, { stroke: C.rep, 'stroke-width': 1.8 });
+      const fw = [], bw = [];
+      for (let k = 0; k < KMAX; k++) {
+        let [x, y] = D(orbit(k)); fw.push(dot(dotsTop, x, y, 2.8, C.gold));
+        [x, y] = D(orbit(-k - 1)); bw.push(dot(dotsTop, x, y, 2.8, C.rep));
+      }
+      const mF = marker(movTop, C.gold), mB = marker(movTop, C.rep), mLf = marker(movLow, C.gold), mLb = marker(movLow, C.rep);
+      draw = tau => {
+        const x = xOf(tau - T0);
+        for (let j = 0; j < KMAX; j++) {
+          const o = (tau < T0 ? 0 : clamp((x - 1 - j) * 4 + 1)).toFixed(2);
+          fw[j].setAttribute('opacity', o); bw[j].setAttribute('opacity', o);
         }
-        const pf = prod(k => u(orbit(k)), n), pb = prod(k => u(orbit(-k - 1)), n);
-        set(rf, { d: circlePath(lx, ly, Math.max(0.5, pf * S)), opacity: n && t < TB ? 1 : 0 });
-        set(rb, { d: circlePath(lx, ly, Math.max(0.5, pb * S)), opacity: n && t < TB ? 1 : 0 });
-        const aB = clamp((t - TB) / 0.6);
-        [bd, bdIn, bdOut].forEach(e => e.setAttribute('opacity', aB.toFixed(2)));
-        const pv = lerp(12, 2, ease(clamp((t - TH) / (TH1 - TH)))), kp = Math.pow(K, 1 / pv), aH = t >= TH ? 1 : 0;
+        const a = clamp((tau - T0 + 0.5) / 0.5), aR = a * (1 - clamp((tau - TB) / 1)), rF = pf(x), rB = pb(x);
+        let [px, py] = D(orbit(x - 1)); place(mF, px, py, aR);
+        [px, py] = D(orbit(-x)); place(mB, px, py, aR);
+        place(mLf, lx + S * rF, ly, aR); place(mLb, lx - S * rB, ly, aR);
+        set(rf, { d: circlePath(lx, ly, rF * S), opacity: aR.toFixed(2) });
+        set(rb, { d: circlePath(lx, ly, rB * S), opacity: aR.toFixed(2) });
+        const aB = clamp((tau - TB) / 1).toFixed(2);
+        [bd, bdIn, bdOut].forEach(e => e.setAttribute('opacity', aB));
+        const pv = lerp(12, 2, ease(clamp((tau - TH - 0.8) / (TH1 - TH - 0.8)))), kp = Math.pow(K, 1 / pv);
+        const aH = clamp((tau - TH) / 0.8).toFixed(2);
         set(hp, { d: circlePath(lx, ly, 1.25 * kp * S) + circlePath(lx, ly, 0.75 / kp * S), opacity: aH });
         set(hpOut, { d: circlePath(lx, ly, 1.25 * kp * S), opacity: aH });
         set(hpIn, { d: circlePath(lx, ly, 0.75 / kp * S), opacity: aH });
-        setText(oP, t < TH ? '–' : fmt(pv, 1));
+        setText(oP, tau < TH ? '–' : fmt(pv, 1));
       };
     }
 
+    // Kolumny 2 i 3 wyłaniają się, gdy poprzednia skończy animację.
+    const fig = root.closest('.figure');
     return {
-      poster: 17.5,
+      poster: SPEC.end,
       pausable: true,
       frame(t) {
-        const u = t % CYCLE;
-        draw(u);
-        const a = u > CYCLE - 1 ? clamp(CYCLE - u) : 1;
-        root.style.setProperty('--fade', a.toFixed(2));
-        [dotsTop, dotsLow].forEach(g => g.setAttribute('opacity', a.toFixed(2)));
+        if (start > 0 && fig) {
+          const e = ease(clamp((t - start) / 0.8));
+          fig.style.opacity = e.toFixed(3);
+          fig.style.transform = e < 1 ? 'translateY(' + f1(12 * (1 - e)) + 'px)' : '';
+        }
+        draw(t - start);
       }
     };
   };
 
-  /* ---------------- slajd 16: miara harmoniczna i izomorfizm θ ---------------- */
+  /* ---------------- slajd 17: miara harmoniczna i izomorfizm θ ---------------- */
 
   // Ω: dysk jednostkowy bez trzech dysków (a_k, r_k), jak na wykładzie przedhabilitacyjnym.
   // ω_z ma gęstość −(1/2π) ∂g/∂n względem długości łuku, g(w) = −log|w − z| + h(w) – funkcja Greena;
@@ -1493,7 +1542,7 @@
     };
   };
 
-  /* ---------------- slajd 15: okna Carlesona ---------------- */
+  /* ---------------- okna Carlesona (nieużywana) ---------------- */
 
   factories['carleson-windows'] = function (root) {
     const cx = 160, cy = 165, R = 140, dx = 462, dR = 112;

@@ -1200,6 +1200,8 @@ html, body {
 .reveal .spectra-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 2px; }
 .reveal .spectra-col { position: relative; display: flex; flex-direction: column; padding: 12px 14px 8px; }
 .reveal .spectra-col .thm-head { margin: 2px 6px 2px; }
+/* Stała wysokość rysunku: przy szerszym oknie kolumny są szersze, a rysunek nie rośnie. */
+.reveal .spectra-col svg.anim { height: 360px; width: 100%; margin: 4px 0 6px; }
 .reveal .spectra-col::before {
   content: ""; position: absolute; top: 0; left: 22px; height: 3px;
   border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--gold), var(--gold-2));
