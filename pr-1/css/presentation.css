@@ -271,7 +271,7 @@ html, body {
 }
 
 /* ============================================================
- * Warstwa treści slajdów 2–17.
+ * Warstwa treści slajdów 2–18.
  * Slajd tytułowy i pasek z grafiką (::before) pozostają bez zmian.
  * ============================================================ */
 
@@ -1196,3 +1196,19 @@ html, body {
 /* Ramki co 0,8 s, potem wiersze tabeli co 1,4 s. */
 .reveal .slides section.present .compare > .enter { animation-duration: 0.9s; animation-delay: calc(var(--i, 0) * 0.8s + 0.3s); }
 .reveal .slides section.present .compare .enter-row { animation-duration: 2.4s; animation-delay: calc((var(--i, 0) - 2) * 1.4s + 1.6s); }
+/* Slajd 13: widma na przestrzeniach Hardy’ego, Dirichleta i Blocha — trzy kolumny. */
+.reveal .spectra-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 2px; }
+.reveal .spectra-col { position: relative; display: flex; flex-direction: column; padding: 12px 14px 8px; }
+.reveal .spectra-col .thm-head { margin: 2px 6px 2px; }
+.reveal .spectra-col::before {
+  content: ""; position: absolute; top: 0; left: 22px; height: 3px;
+  border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--gold), var(--gold-2));
+}
+.reveal .spectra-col:nth-child(1)::before { width: calc((100% - 44px) / 3); }
+.reveal .spectra-col:nth-child(2)::before { width: calc((100% - 44px) * 2 / 3); }
+.reveal .spectra-col:nth-child(3)::before { width: calc(100% - 44px); }
+.reveal .spectra-col .readout { font-size: 15px; gap: 3px 10px; margin-top: 0; }
+.reveal .spectra-col .readout > span { flex-basis: 100%; }
+.reveal .spectra-col .readout .val { min-width: 2.2em; }
+.reveal .spectra-col .lg-gold { color: #8a6534; }
+.reveal .spectra-col .lg-blue { color: #2E708F; }
