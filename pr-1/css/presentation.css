@@ -574,13 +574,13 @@ html, body {
 .reveal svg.diagram .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .reveal .slides section.present svg.diagram .draw {
   animation: draw-in 0.9s var(--enter-ease) forwards;
-  animation-delay: var(--d, 0s);
+  animation-delay: calc(var(--d0, 0s) + var(--d, 0s));
 }
 .reveal svg.diagram .pop { opacity: 0; }
 .reveal .slides section.present svg.diagram .pop,
 .reveal .slides section.present .diagram-wrap .pop {
   animation: fade-in 0.5s ease forwards;
-  animation-delay: var(--d, 0s);
+  animation-delay: calc(var(--d0, 0s) + var(--d, 0s));
 }
 .reveal .diagram-wrap .pop { opacity: 0; }
 @keyframes draw-in { to { stroke-dashoffset: 0; } }
@@ -972,6 +972,8 @@ html, body {
 .reveal .slides section.present .diagram--slow svg.diagram .draw { animation-duration: 1.6s; }
 .reveal .slides section.present .diagram--slow svg.diagram .pop,
 .reveal .slides section.present .diagram--slow.diagram-wrap .pop { animation-duration: 0.9s; }
+/* Slajdy 6 i 7: budowa diagramu zaczyna się 20 s po wejściu na slajd (najpierw komentarz prelegenta). */
+.reveal .diagram--late { --d0: 20s; }
 
 /* ---------- Slajd 7: zagadnienie odwrotne ---------- */
 /* Dwie karty po lewej na wysokość okna z diagramem; karta twierdzenia wypełnia resztę. */
