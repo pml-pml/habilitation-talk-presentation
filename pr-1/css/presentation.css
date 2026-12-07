@@ -972,7 +972,7 @@ html, body {
 .reveal .slides section.present .diagram--slow svg.diagram .draw { animation-duration: 1.6s; }
 .reveal .slides section.present .diagram--slow svg.diagram .pop,
 .reveal .slides section.present .diagram--slow.diagram-wrap .pop { animation-duration: 0.9s; }
-/* Slajdy 6 i 7: budowa diagramu zaczyna się 20 s po wejściu na slajd (najpierw komentarz prelegenta). */
+/* Slajdy 6 i 7: budowa diagramu zaczyna się później (najpierw komentarz prelegenta): 20 s, na slajdzie 7 – 10 s (--d0 w atrybucie style). */
 .reveal .diagram--late { --d0: 20s; }
 
 /* ---------- Slajd 7: zagadnienie odwrotne ---------- */
