@@ -269,6 +269,14 @@ html, body {
   min-height: var(--slide-canvas-height);
   padding: 36px 23px 18px;
 }
+/* Okna szersze niż 16:9 (np. 21:9): treść nie szersza niż przy 16:9 (1200 z 1440 jednostek przy
+   wysokości 810), wyśrodkowana obok paska bocznego. Przy pełnej szerokości rysunki o stałych
+   proporcjach rosły razem z kolumnami i treść wystawała poza slajd (8.12.2026). */
+.reveal .slides > section:not(:first-child):not(.closing) .slide-content {
+  --content-max: calc(var(--slide-canvas-height) * 1200 / 810);
+  width: min(83.333333%, var(--content-max));
+  margin-left: calc(16.666667% + max(0px, (83.333333% - var(--content-max)) / 2));
+}
 
 /* ============================================================
  * Warstwa treści slajdów 2–18.
@@ -295,7 +303,8 @@ html, body {
 }
 
 .reveal .slides > section:not(:first-child) h2 {
-  font-size: 38px;
+  /* 34 px od 8.12.2026 (wcześniej 38 px): więcej miejsca na treść slajdów. */
+  font-size: 34px;
   font-weight: 640;
   margin: 0.12em 0 0.62em;
   max-width: 1100px;

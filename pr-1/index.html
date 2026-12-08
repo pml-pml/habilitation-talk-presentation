@@ -555,7 +555,7 @@
 <section data-slide-topic="Widma na przestrzeniach Hardy’ego, Dirichleta i Blocha" data-duration-seconds="75" data-timing="75">
 <div class="slide-content">
   <p class="eyebrow">Widma wagowych operatorów złożenia</p>
-  <h2>Widma na przestrzeniach Hardy’ego, Dirichleta i Blocha</h2>
+  <h2>Widma na przestrzeniach Hardy’ego, Dirichleta i&nbsp;Blocha</h2>
   <div class="spectra-grid">
     <figure class="figure spectra-col enter">
       <div class="thm-head"><span class="thm-label">Automorfizmy eliptyczne</span></div>
@@ -690,7 +690,7 @@
 <section data-slide-topic="Asymptotyczne operatory Toeplitza" data-duration-seconds="85" data-timing="85">
 <div class="slide-content">
   <p class="eyebrow">Asymptotyczne operatory Toeplitza</p>
-  <h2>Wagowe operatory złożenia a&nbsp;asymptotyczne operatory Toeplitza</h2>
+  <h2>Wagowe operatory złożenia a&nbsp;operatory Toeplitza</h2>
   <div class="split split--toeplitz">
     <div class="stack">
       <div class="thm enter">
@@ -711,7 +711,9 @@
     <div class="stack toeplitz-right">
       <div class="thm enter">
         <div class="thm-head"><span class="thm-label">Barría–Halmos; Feintuch</span><span class="thm-ref">1982, 1989</span></div>
-        <p>Operator ograniczony \(T\colon H^2\to H^2\) jest asymptotycznym operatorem Toeplitza, gdy ciąg \((S^{*n}TS^n)\) jest mocno zbieżny (Barría, Halmos), i&nbsp;jednostajnie asymptotycznym operatorem Toeplitza, gdy jest zbieżny w&nbsp;normie (Feintuch).</p>
+        <p>Operator ograniczony \(T\colon H^2\to H^2\) jest asymptotycznym operatorem Toeplitza (Barría, Halmos), jeśli ciąg \((S^{*n}TS^n)\) jest mocno zbieżny do pewnego operatora ograniczonego \(A\):</p>
+        <div class="formula">\[\lim_{n\to\infty}\|S^{*n}TS^nf-Af\|=0,\quad f\in H^2,\]</div>
+        <p>i&nbsp;jednostajnie asymptotycznym operatorem Toeplitza (Feintuch), jeśli \(\lim_{n\to\infty}\|S^{*n}TS^n-A\|=0\).</p>
       </div>
       <figure class="figure enter">
         <svg class="anim" data-anim="toeplitz-matrix" viewBox="0 0 434 248" role="img" aria-label="Fragment nieskończonej macierzy operatora Toeplitza T_a; złota ramka 5 na 5 przesuwa się wzdłuż głównej przekątnej, a jej powiększona zawartość pozostaje taka sama, co ilustruje równość S*T_aS = T_a"></svg>
@@ -966,6 +968,32 @@
       const k = slides.indexOf(ev.currentSlide), j = ev.previousSlide ? slides.indexOf(ev.previousSlide) : k - 1;
       ev.currentSlide.style.setProperty('--pp', share(j < k ? j : k));
     });
+  });
+  // Wzory w oknie prelegenta. Wtyczka notes przesyła HTML notatek już złożony przez MathJax (CHTML),
+  // a okno prelegenta nie ma arkusza stylów MathJax: bez niego widać ukryty MathML, za duży i innym krojem.
+  // Okno prelegenta co sekundę wysyła sygnał „heartbeat” (także po przeładowaniu prezentacji),
+  // więc przy każdym komunikacie kopiujemy do niego arkusz MJX-CHTML-styles, jeśli się zmienił.
+  let mathRuleCount = 0, mathCss = '';
+  window.addEventListener('message', ev => {
+    let data;
+    try { data = JSON.parse(ev.data); } catch { return; }
+    if (!data || data.namespace !== 'reveal-notes' || !ev.source || ev.source === window) return;
+    const sheet = document.getElementById('MJX-CHTML-styles')?.sheet;
+    if (!sheet) return;
+    let doc;
+    try { doc = ev.source.document; } catch { return; }
+    if (!doc || !doc.head) return;
+    if (sheet.cssRules.length !== mathRuleCount) {
+      mathRuleCount = sheet.cssRules.length;
+      mathCss = Array.from(sheet.cssRules, r => r.cssText).join('\n');
+    }
+    let style = doc.getElementById('MJX-CHTML-styles');
+    if (!style) {
+      style = doc.createElement('style');
+      style.id = 'MJX-CHTML-styles';
+      doc.head.appendChild(style);
+    }
+    if (style.textContent !== mathCss) style.textContent = mathCss;
   });
   window.addEventListener('resize', () => {
     const canvas = getCanvasSize();
