@@ -126,13 +126,11 @@
           <span>\(m(\{|f_r|&gt;s\})=\) <span class="val" data-out="m">–</span></span>
         </div>
       </figure>
-      <div class="thm spaces-examples enter">
-        <div class="thm-head"><span class="thm-label">Przykłady przestrzeni Hardy’ego</span></div>
-        <ul>
-          <li>klasyczne przestrzenie Hardy’ego \(H^p=HL^p\), \(1\leqslant p\leqslant\infty\);</li>
-          <li>przestrzenie Hardy’ego–Lorentza \(H^{p,q}=HL^{p,q}\), \(1&lt;p&lt;\infty\), \(1\leqslant q\leqslant\infty\);</li>
-          <li>przestrzenie Hardy’ego–Orlicza \(H^\phi=HL^\phi\), \(\phi\) – funkcja Orlicza.</li>
-        </ul>
+      <div class="thm spaces-rearr enter">
+        <div class="thm-head"><span class="thm-label">Przestawienie nierosnące</span></div>
+        <p>Dla \(f\in L^0(\mathbb T)\) niech \(d_f(s)=m(\{|f|&gt;s\})\), \(s\geqslant0\), gdzie \(m\) – znormalizowana miara Lebesgue’a na \(\mathbb T\). Przestawienie nierosnące funkcji \(f\) to</p>
+        <div class="formula">\[f^\star(t)=\inf\{s\geqslant0:d_f(s)\leqslant t\},\qquad t\in[0,1).\]</div>
+        <p>Przestrzeń Banacha funkcji \(X\subset L^0(\mathbb T)\) jest symetryczna, gdy <span class="nowrap">z&nbsp;\(g\in X\)</span> <span class="nowrap">i&nbsp;\(f^\star=g^\star\)</span> wynika \(f\in X\) <span class="nowrap">i&nbsp;\(\|f\|_X=\|g\|_X\)</span>.</p>
       </div>
     </div>
   </div>
@@ -141,7 +139,7 @@
   <p><strong>Slajd 3/19 · Przestrzenie funkcji holomorficznych</strong></p>
   <p><strong>Czas:</strong> 1:15 · <strong>na zegarze:</strong> 1:30–2:45</p>
   <p>1. Przestrzenie \(HX\): liczymy normę w&nbsp;przestrzeni \(X\) dylatacji funkcji na okręgu o&nbsp;promieniu \(r\).<br>2. Przestrzeń Dirichleta: przestrzeń takich funkcji holomorficznych, że pochodna jest w&nbsp;przestrzeni Bergmana.<br>3. Przestrzeń Blocha: przestrzeń funkcji holomorficznych z&nbsp;normą indukowaną przez wagową przestrzeń \(H^\infty\) dla pochodnej.</p>
-  <p>Przestrzeń \(HX\) można utożsamiać z&nbsp;podprzestrzenią przestrzeni \(X\) funkcji mierzalnych na okręgu. Przestrzenie \(HX\) mają ważne przypadki szczególne: przestrzenie Hardy’ego–Orlicza i&nbsp;Hardy’ego–Lorentza.</p>
+  <p>Przestrzeń \(HX\) można utożsamiać z&nbsp;podprzestrzenią przestrzeni \(X\) funkcji mierzalnych na okręgu. Przykłady przestrzeni \(HX\): klasyczne przestrzenie Hardy’ego \(H^p=HL^p\), \(1\leqslant p\leqslant\infty\); przestrzenie Hardy’ego–Lorentza \(H^{p,q}=HL^{p,q}\), \(1&lt;p&lt;\infty\), \(1\leqslant q\leqslant\infty\); przestrzenie Hardy’ego–Orlicza \(H^\phi=HL^\phi\), \(\phi\) – funkcja Orlicza.</p>
   <p><strong>Animacja.</strong> W&nbsp;dysku okrąg \(|z|=r\), obok wykres \(|f_r(e^{it})|\) na odcinku \([0,1)\); kolor słupka i&nbsp;łuku oznacza jego miejsce na okręgu. Najpierw \(r\) rośnie od \(0{,}3\) do \(0{,}95\) i&nbsp;normy \(\|f_r\|_X\) dla \(X=L^2\) i&nbsp;\(X=L^{2,1}\) rosną – to jest supremum z&nbsp;definicji \(HX\). Potem przy \(r=0{,}95\) wartości \(f_r\) obracamy, przestawiamy łukami i&nbsp;układamy w&nbsp;przestawienie nierosnące \(f_r^\star\). Normy się nie zmieniają, bo w&nbsp;przestrzeni symetrycznej norma zależy tylko od rozkładu \(m(\{|f_r|&gt;s\})\); na końcu ten rozkład pokazuje złoty odcinek na osi.</p>
   <p>Funkcja \(f(z)=(1+z)^{-1/3}-\frac12(1-iz)^{-1/3}\) należy do \(H^p\) dla \(p&lt;3\), więc normy mają skończone granice. Norma \(\|f_r\|_X\) nie maleje, gdy \(r\) rośnie: \(f_r\) jest splotem \(f_s\), \(s&gt;r\), z&nbsp;jądrem Poissona, a&nbsp;taki operator jest kontrakcją na \(L^1\) i&nbsp;\(L^\infty\), więc także na przestrzeni symetrycznej z&nbsp;własnością Fatou (Calderón).</p>
 </aside>

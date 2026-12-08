@@ -624,10 +624,11 @@ html, body {
 .reveal .split--spaces .figure svg.anim { max-height: 300px; }
 .reveal .split--spaces .readout { font-size: 16px; gap: 4px 12px; }
 .reveal .split--spaces .readout .val { min-width: 2.6em; }
-.reveal .split--spaces .spaces-examples { font-size: 16px; padding-top: 10px; padding-bottom: 8px; }
-.reveal .split--spaces .spaces-examples li { margin: 0.3em 0; padding-left: 26px; }
-.reveal .split--spaces .spaces-examples ul { margin: 0.3em 0 0.1em; }
-.reveal .spaces-examples::before { width: calc(100% - 44px); }
+.reveal .split--spaces .spaces-rearr { font-size: 16px; padding-top: 10px; padding-bottom: 8px; }
+.reveal .split--spaces .spaces-rearr .thm-head { margin-bottom: 2px; }
+.reveal .split--spaces .spaces-rearr p { margin: 0.2em 0; }
+.reveal .split--spaces .spaces-rearr .formula { margin: 0.1em 0; }
+.reveal .split--spaces .spaces-rearr::before { width: calc(100% - 44px); }
 .reveal .spaces-examples ul { list-style: none; margin: 0.5em 0 0.2em; padding: 0; }
 .reveal .spaces-examples li { position: relative; margin: 0.7em 0; padding-left: 30px; }
 .reveal .gold-list { list-style: none; margin: 0.3em 0 0.1em; padding: 0; }
