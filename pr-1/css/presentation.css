@@ -607,20 +607,26 @@ html, body {
   color: var(--ink-2);
   text-wrap: pretty;
 }
-.reveal .spaces-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 18px;
+/* Slajd 3: po lewej definicje (złote kreski 1/3, 2/3, cała), po prawej animacja (1/2) i przykłady (cała). */
+.reveal .split--spaces { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+.reveal .split--spaces .stack { display: flex; flex-direction: column; gap: 14px; }
+.reveal .split--spaces .spaces-defs > .thm { flex: 1; display: flex; flex-direction: column; justify-content: center; font-size: 18px; padding-top: 10px; padding-bottom: 8px; }
+.reveal .split--spaces .spaces-defs .formula { margin: 0.1em 0; }
+.reveal .split--spaces .spaces-defs .thm-head { margin-bottom: 2px; }
+.reveal .split--spaces .spaces-defs > .thm:nth-child(1)::before { width: calc((100% - 44px) / 3); }
+.reveal .split--spaces .spaces-defs > .thm:nth-child(2)::before { width: calc((100% - 44px) * 2 / 3); }
+.reveal .split--spaces .spaces-defs > .thm:nth-child(3)::before { width: calc(100% - 44px); }
+.reveal .split--spaces .spaces-right > .figure { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 10px 14px 8px; }
+.reveal .split--spaces .spaces-right > .figure::before {
+  content: ""; position: absolute; top: 0; left: 22px; width: calc((100% - 44px) / 2); height: 3px;
+  border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--gold), var(--gold-2));
 }
-.reveal .spaces-grid .thm { font-size: 21px; padding-left: 16px; padding-right: 16px; }
-.reveal .spaces-grid .formula { font-size: 1.04em; }
-/* Złote kreski nad okienkami: 1/3, 2/3 i cała szerokość. */
-.reveal .spaces-grid .thm::before { left: 16px; }
-.reveal .spaces-grid .thm:nth-child(1)::before { width: calc((100% - 32px) / 3); }
-.reveal .spaces-grid .thm:nth-child(2)::before { width: calc((100% - 32px) * 2 / 3); }
-.reveal .spaces-grid .thm:nth-child(3)::before { width: calc(100% - 32px); }
-.reveal .spaces-examples { margin-top: 22px; }
+.reveal .split--spaces .figure svg.anim { max-height: 300px; }
+.reveal .split--spaces .readout { font-size: 16px; gap: 4px 12px; }
+.reveal .split--spaces .readout .val { min-width: 2.6em; }
+.reveal .split--spaces .spaces-examples { font-size: 16px; padding-top: 10px; padding-bottom: 8px; }
+.reveal .split--spaces .spaces-examples li { margin: 0.3em 0; padding-left: 26px; }
+.reveal .split--spaces .spaces-examples ul { margin: 0.3em 0 0.1em; }
 .reveal .spaces-examples::before { width: calc(100% - 44px); }
 .reveal .spaces-examples ul { list-style: none; margin: 0.5em 0 0.2em; padding: 0; }
 .reveal .spaces-examples li { position: relative; margin: 0.7em 0; padding-left: 30px; }
@@ -1165,9 +1171,8 @@ html, body {
   .reveal .slides > section.present:not(:first-child):not(.closing)::after { animation: none; }
 }
 .reveal .closing-copy .thanks.closing-thesis { text-align: left; font-size: 15.5px; font-weight: 600; line-height: 1.35; margin-top: 20px; white-space: nowrap; }
-/* Slajd 3: okienka wchodzą kolejno od lewej, co 0,8 s; potem lista przykładów */
-.reveal .slides section.present .spaces-grid .enter,
-.reveal .slides section.present .spaces-examples.enter { animation-duration: 0.9s; animation-delay: calc(var(--i, 0) * 0.8s + 0.3s); }
+/* Slajd 3: ramki wchodzą kolejno co 0,8 s: definicje, okno animacji, przykłady */
+.reveal .slides section.present .split--spaces .enter { animation-duration: 0.9s; animation-delay: calc(var(--i, 0) * 0.8s + 0.3s); }
 /* Slajd 2: większa czcionka listy prac (po usunięciu pozostałych prac jest miejsce) */
 .reveal .papers li { padding-top: 4px; padding-bottom: 4px; grid-template-columns: 42px minmax(0, 1fr); }
 .reveal .papers .num { font-size: 18px; }

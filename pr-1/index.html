@@ -94,32 +94,47 @@
 <div class="slide-content">
   <p class="eyebrow">Trzy typy przestrzeni</p>
   <h2>Przestrzenie funkcji holomorficznych</h2>
-  <div class="spaces-grid">
-    <div class="thm enter">
-      <div class="thm-head"><span class="thm-label">Przestrzenie Hardy’ego</span></div>
-      <p>\(X\subset L^0(\mathbb T)\) – symetryczna przestrzeń Banacha. Przestrzeń \(HX\) tworzą funkcje \(f\in H(\mathbb D)\), dla których</p>
-      <div class="formula">\[\|f\|_{HX}=\sup_{0\leqslant r&lt;1}\|f_r\|_X&lt;\infty,\]</div>
-      <p class="small">gdzie \(f_r(e^{it})=f(re^{it})\).</p>
+  <div class="split split--spaces">
+    <div class="stack spaces-defs">
+      <div class="thm enter">
+        <div class="thm-head"><span class="thm-label">Przestrzenie Hardy’ego</span></div>
+        <p>\(X\subset L^0(\mathbb T)\) – symetryczna przestrzeń Banacha. Przestrzeń \(HX\) tworzą funkcje \(f\in H(\mathbb D)\), dla których</p>
+        <div class="formula">\[\|f\|_{HX}=\sup_{0\leqslant r&lt;1}\|f_r\|_X&lt;\infty,\]</div>
+        <p class="small">gdzie \(f_r(e^{it})=f(re^{it})\).</p>
+      </div>
+      <div class="thm enter">
+        <div class="thm-head"><span class="thm-label">Przestrzeń Dirichleta</span></div>
+        <p>Przestrzeń \(\mathcal D\) tworzą funkcje \(f\in H(\mathbb D)\), dla których</p>
+        <div class="formula">\[\|f\|_{\mathcal D}^2=|f(0)|^2+\int_{\mathbb D}|f'(z)|^2\,dA(z)&lt;\infty,\]</div>
+        <p class="small">gdzie \(dA\) – znormalizowana miara Lebesgue’a na \(\mathbb D\).</p>
+      </div>
+      <div class="thm enter">
+        <div class="thm-head"><span class="thm-label">Przestrzeń Blocha</span></div>
+        <p>Przestrzeń \(\mathcal B\) tworzą funkcje \(f\in H(\mathbb D)\), dla których</p>
+        <div class="formula">\[\|f\|_{\mathcal B}=|f(0)|+\sup_{z\in\mathbb D}(1-|z|^2)|f'(z)|&lt;\infty.\]</div>
+      </div>
     </div>
-    <div class="thm enter">
-      <div class="thm-head"><span class="thm-label">Przestrzeń Dirichleta</span></div>
-      <p>Przestrzeń \(\mathcal D\) tworzą funkcje \(f\in H(\mathbb D)\), dla których</p>
-      <div class="formula">\[\begin{aligned}&amp;\|f\|_{\mathcal D}^2=|f(0)|^2\\&amp;\quad+\int_{\mathbb D}|f'(z)|^2\,dA(z)&lt;\infty,\end{aligned}\]</div>
-      <p class="small">gdzie \(dA\) – znormalizowana miara Lebesgue’a na \(\mathbb D\).</p>
+    <div class="stack spaces-right">
+      <figure class="figure enter">
+        <svg class="anim" data-anim="hx-symmetric" viewBox="0 0 400 192" role="img" aria-label="Okrąg o promieniu r w dysku i wykres modułu f_r na odcinku; promień rośnie, potem wartości f_r są obracane, przestawiane łukami i układane malejąco, a normy pozostają bez zmian"></svg>
+        <div class="readout">
+          <span>\(f(z)=(1+z)^{-1/3}-\frac12(1-iz)^{-1/3}\)</span><span class="sep">|</span>
+          <span>\(r=\) <span class="val" data-out="r">0,30</span></span>
+          <span class="readout-break"></span>
+          <span>\(\|f_r\|_{L^2}=\) <span class="val" data-out="n2">–</span></span><span class="sep">|</span>
+          <span>\(\|f_r\|_{L^{2,1}}=\) <span class="val" data-out="n21">–</span></span><span class="sep">|</span>
+          <span>\(m(\{|f_r|&gt;s\})=\) <span class="val" data-out="m">–</span></span>
+        </div>
+      </figure>
+      <div class="thm spaces-examples enter">
+        <div class="thm-head"><span class="thm-label">Przykłady przestrzeni Hardy’ego</span></div>
+        <ul>
+          <li>klasyczne przestrzenie Hardy’ego \(H^p=HL^p\), \(1\leqslant p\leqslant\infty\);</li>
+          <li>przestrzenie Hardy’ego–Lorentza \(H^{p,q}=HL^{p,q}\), \(1&lt;p&lt;\infty\), \(1\leqslant q\leqslant\infty\);</li>
+          <li>przestrzenie Hardy’ego–Orlicza \(H^\phi=HL^\phi\), \(\phi\) – funkcja Orlicza.</li>
+        </ul>
+      </div>
     </div>
-    <div class="thm enter">
-      <div class="thm-head"><span class="thm-label">Przestrzeń Blocha</span></div>
-      <p>Przestrzeń \(\mathcal B\) tworzą funkcje \(f\in H(\mathbb D)\), dla których</p>
-      <div class="formula">\[\begin{aligned}&amp;\|f\|_{\mathcal B}=|f(0)|\\&amp;\quad+\sup_{z\in\mathbb D}(1-|z|^2)|f'(z)|&lt;\infty.\end{aligned}\]</div>
-    </div>
-  </div>
-  <div class="thm spaces-examples enter">
-    <div class="thm-head"><span class="thm-label">Przykłady przestrzeni Hardy’ego</span></div>
-    <ul>
-      <li>klasyczne przestrzenie Hardy’ego \(H^p=HL^p\), \(1\leqslant p\leqslant\infty\);</li>
-      <li>przestrzenie Hardy’ego–Lorentza \(H^{p,q}=HL^{p,q}\), \(1&lt;p&lt;\infty\), \(1\leqslant q\leqslant\infty\);</li>
-      <li>przestrzenie Hardy’ego–Orlicza \(H^\phi=HL^\phi\), \(\phi\) – funkcja Orlicza.</li>
-    </ul>
   </div>
 </div>
 <aside class="notes">
@@ -127,6 +142,8 @@
   <p><strong>Czas:</strong> 1:15 · <strong>na zegarze:</strong> 1:30–2:45</p>
   <p>1. Przestrzenie \(HX\): liczymy normę w&nbsp;przestrzeni \(X\) dylatacji funkcji na okręgu o&nbsp;promieniu \(r\).<br>2. Przestrzeń Dirichleta: przestrzeń takich funkcji holomorficznych, że pochodna jest w&nbsp;przestrzeni Bergmana.<br>3. Przestrzeń Blocha: przestrzeń funkcji holomorficznych z&nbsp;normą indukowaną przez wagową przestrzeń \(H^\infty\) dla pochodnej.</p>
   <p>Przestrzeń \(HX\) można utożsamiać z&nbsp;podprzestrzenią przestrzeni \(X\) funkcji mierzalnych na okręgu. Przestrzenie \(HX\) mają ważne przypadki szczególne: przestrzenie Hardy’ego–Orlicza i&nbsp;Hardy’ego–Lorentza.</p>
+  <p><strong>Animacja.</strong> W&nbsp;dysku okrąg \(|z|=r\), obok wykres \(|f_r(e^{it})|\) na odcinku \([0,1)\); kolor słupka i&nbsp;łuku oznacza jego miejsce na okręgu. Najpierw \(r\) rośnie od \(0{,}3\) do \(0{,}95\) i&nbsp;normy \(\|f_r\|_X\) dla \(X=L^2\) i&nbsp;\(X=L^{2,1}\) rosną – to jest supremum z&nbsp;definicji \(HX\). Potem przy \(r=0{,}95\) wartości \(f_r\) obracamy, przestawiamy łukami i&nbsp;układamy w&nbsp;przestawienie nierosnące \(f_r^\star\). Normy się nie zmieniają, bo w&nbsp;przestrzeni symetrycznej norma zależy tylko od rozkładu \(m(\{|f_r|&gt;s\})\); na końcu ten rozkład pokazuje złoty odcinek na osi.</p>
+  <p>Funkcja \(f(z)=(1+z)^{-1/3}-\frac12(1-iz)^{-1/3}\) należy do \(H^p\) dla \(p&lt;3\), więc normy mają skończone granice. Norma \(\|f_r\|_X\) nie maleje, gdy \(r\) rośnie: \(f_r\) jest splotem \(f_s\), \(s&gt;r\), z&nbsp;jądrem Poissona, a&nbsp;taki operator jest kontrakcją na \(L^1\) i&nbsp;\(L^\infty\), więc także na przestrzeni symetrycznej z&nbsp;własnością Fatou (Calderón).</p>
 </aside>
 </section>
 

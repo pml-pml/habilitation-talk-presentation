@@ -264,7 +264,115 @@
     };
   };
 
-  /* ---------------- slajd 4: ciąg interpolacyjny ---------------- */
+  /* ---------------- slajd 3: przestrzeń HX i symetryczność X ---------------- */
+
+  // Po lewej dysk z okręgiem |z| = r, po prawej wykres |f_r(e^{it})| na [0,1) (t/2π) w postaci 72 słupków;
+  // kolor słupka i łuku okręgu oznacza jego pierwotne miejsce na 𝕋.
+  // f(z) = (1 + z)^{−1/3} − ½(1 − iz)^{−1/3} ∈ H^p dla p < 3.
+  // Cykl 26 s: 1–7 r rośnie od 0,3 do 0,95 (normy rosną); 7,5–10,5 obrót o 0,3 obrotu; 11–14 zamiana
+  // czterech łuków; 14,5–17,5 przestawienie nierosnące f_r^⋆; 18,3–22 linia poziomu s i miara
+  // m({|f_r| > s}); 22,5–24,5 powrót do f_r; 24,5–26 r maleje do 0,3. Normy w L² i L^{2,1} liczone
+  // na siatce 4096 punktów, ‖g‖_{L^{2,1}} = ∫_0^1 t^{−1/2} g^⋆(t) dt.
+  factories['hx-symmetric'] = function (root) {
+    const C = { ink: '#0d2846', gold: '#C49A5A', blue: '#2E708F', rep: '#AA765E' };
+    const N = 72, cx = 66, cy = 98, R = 60, X0 = 152, W = 236, Y0 = 172, H = 146;
+    const CYCLE = 26, R0 = 0.3, R1 = 0.95;
+    const cpow = (a, b, e) => { const m = Math.pow(Math.hypot(a, b), e), g = Math.atan2(b, a) * e; return [m * Math.cos(g), m * Math.sin(g)]; };
+    const val = (r, t) => {
+      const x = r * Math.cos(t), y = r * Math.sin(t);
+      const p = cpow(1 + x, y, -1 / 3), q = cpow(1 + y, -x, -1 / 3);
+      return Math.hypot(p[0] - 0.5 * q[0], p[1] - 0.5 * q[1]);
+    };
+    const prof = (r, n) => Array.from({ length: n }, (_, k) => val(r, TAU * (k + 0.5) / n));
+    const HM = Math.max(...prof(R1, N));
+    // Normy i rozkład na gęstej siatce.
+    const M = 4096, cache = new Map();
+    const norms = r => {
+      const key = Math.round(r * 1000);
+      if (cache.has(key)) return cache.get(key);
+      const v = prof(key / 1000, M).sort((a, b) => b - a);
+      let l2 = 0, l21 = 0;
+      for (let i = 0; i < M; i++) { l2 += v[i] * v[i]; l21 += v[i] * 2 * (Math.sqrt((i + 1) / M) - Math.sqrt(i / M)); }
+      const res = { l2: Math.sqrt(l2 / M), l21, sorted: v };
+      cache.set(key, res);
+      return res;
+    };
+
+    // Kolor według pierwotnego miejsca na okręgu: niebieski → brązowy → złoty.
+    const ramp = [[46, 112, 143], [170, 118, 94], [196, 154, 90]];
+    const col = k => {
+      const s = k / (N - 1), u = s < 0.5 ? 2 * s : 2 * s - 1, a = ramp[s < 0.5 ? 0 : 1], b = ramp[s < 0.5 ? 1 : 2];
+      return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * u)).join(',') + ')';
+    };
+
+    // Dysk.
+    svg('circle', { cx, cy, r: R, fill: '#fcfbf7', stroke: '#254765', 'stroke-width': 2 }, root);
+    svg('circle', { cx, cy, r: 2.2, fill: C.ink, opacity: 0.55 }, root);
+    const guide = svg('circle', { cx, cy, r: R * R0, fill: 'none', stroke: C.ink, 'stroke-opacity': 0.18, 'stroke-width': 1 }, root);
+    const arcs = Array.from({ length: N }, (_, k) => svg('path', { fill: 'none', stroke: col(k), 'stroke-width': 4.6 }, root));
+    // Wykres.
+    const clip = svg('clipPath', { id: 'clip-hx-symmetric' }, svg('defs', {}, root));
+    svg('rect', { x: X0, y: 0, width: W, height: Y0 + 2 }, clip);
+    svg('path', { d: 'M' + X0 + ' ' + Y0 + 'H' + (X0 + W), class: 'axis', 'stroke-width': 1 }, root);
+    svg('text', { x: X0, y: Y0 + 17, class: 'lbl', 'font-size': 13, 'text-anchor': 'middle' }, root).textContent = '0';
+    svg('text', { x: X0 + W, y: Y0 + 17, class: 'lbl', 'font-size': 13, 'text-anchor': 'middle' }, root).textContent = '1';
+    const gBars = svg('g', { 'clip-path': 'url(#clip-hx-symmetric)' }, root);
+    const bw = W / N - 0.7;
+    const bars = [], twins = [];
+    for (let k = 0; k < N; k++) {
+      bars.push(svg('rect', { width: f1(bw), fill: col(k), rx: 0.6 }, gBars));
+      twins.push(svg('rect', { width: f1(bw), fill: col(k), rx: 0.6 }, gBars));   // kopia przy przejściu przez koniec odcinka
+    }
+    const lev = svg('path', { fill: 'none', stroke: C.gold, 'stroke-width': 1.8, 'stroke-dasharray': '5 4', opacity: 0 }, root);
+    const levLab = svg('text', { class: 'mth', 'font-size': 15, 'text-anchor': 'end', opacity: 0 }, root);
+    levLab.textContent = 's';
+    const meas = svg('path', { fill: 'none', stroke: C.gold, 'stroke-width': 5, 'stroke-linecap': 'butt', opacity: 0 }, root);
+
+    const B = N / 4, blk = [2, 0, 3, 1], iet = p => blk.indexOf(Math.floor(p / B)) * B + (p % B);
+    const SHIFT = 0.3 * N;
+    const oR = output(root, 'r'), o2 = output(root, 'n2'), o21 = output(root, 'n21'), oM = output(root, 'm');
+    const arcPath = (rr, p) => {
+      const a0 = TAU * p / N, a1 = TAU * (p + 1) / N;
+      return 'M' + f1(cx + rr * Math.cos(a0)) + ' ' + f1(cy - rr * Math.sin(a0)) + 'A' + f1(rr) + ' ' + f1(rr) + ' 0 0 0 ' +
+        f1(cx + rr * Math.cos(a1)) + ' ' + f1(cy - rr * Math.sin(a1));
+    };
+
+    function draw(t) {
+      const r = t < 24.5 ? lerp(R0, R1, ease(clamp((t - 1) / 6))) : lerp(R1, R0, ease(clamp((t - 24.5) / 1.5)));
+      const h = prof(r, N).map(v => v / HM);
+      const order = [...h.keys()].sort((a, b) => h[b] - h[a]), rank = [];
+      order.forEach((k, i) => { rank[k] = i; });
+      const sR = ease(clamp((t - 7.5) / 3)), sI = ease(clamp((t - 11) / 3)), sS = ease(clamp((t - 14.5) / 3)), sB = ease(clamp((t - 22.5) / 2));
+      const lift = sI > 0 && sI < 1 ? 7 * Math.sin(Math.PI * sI) : 0;
+      for (let k = 0; k < N; k++) {
+        const pr = (k + SHIFT) % N, pi = iet(pr);
+        let p = sS > 0 ? lerp(pi, rank[k], sS) : sI > 0 ? lerp(pr, pi, sI) : (k + SHIFT * sR) % N;
+        if (sB > 0) p = lerp(rank[k], k, sB);
+        const hk = h[k] * H, y = Y0 - hk - (sI > 0 && sI < 1 ? lift : 0);
+        set(bars[k], { x: f1(X0 + p * W / N + 0.35), y: f1(y), height: f1(hk) });
+        set(twins[k], { x: f1(X0 + (p - N) * W / N + 0.35), y: f1(y), height: f1(hk), opacity: p > N - 1 ? 1 : 0 });
+        arcs[k].setAttribute('d', arcPath(R * r, p));
+      }
+      guide.setAttribute('r', f1(R * r));
+      // Linia poziomu s na przestawieniu nierosnącym.
+      const a = clamp((t - 18.3) / 0.6) * (1 - clamp((t - 21.8) / 0.6));
+      const s = lerp(0.78, 0.3, ease(clamp((t - 18.5) / 3)));
+      const nr = norms(r);
+      let m = 0;
+      if (a > 0) { const lvl = s * HM; while (m < M && nr.sorted[m] > lvl) m++; m /= M; }
+      const ys = Y0 - s * H;
+      set(lev, { d: 'M' + X0 + ' ' + f1(ys) + 'H' + (X0 + W), opacity: a.toFixed(2) });
+      set(levLab, { x: X0 - 4, y: f1(ys + 5), opacity: a.toFixed(2) });
+      set(meas, { d: 'M' + X0 + ' ' + (Y0 + 3) + 'H' + f1(X0 + m * W), opacity: a.toFixed(2) });
+      for (let k = 0; k < N; k++) bars[k].setAttribute('opacity', a > 0 && h[k] <= s ? (1 - 0.6 * a).toFixed(2) : 1);
+      setText(oR, fmt(r, 2)); setText(o2, fmt(nr.l2, 3)); setText(o21, fmt(nr.l21, 3));
+      setText(oM, a > 0 ? fmt(m, 2) : '–');
+    }
+
+    return { poster: 20.5, pausable: true, frame(t) { draw(t % CYCLE); } };
+  };
+
+  /* ---------------- slajd 5: ciąg interpolacyjny ---------------- */
 
   factories['carleson-zoom'] = function (root) {
     // Dwa ciągi na odcinku (0, 1), d_n = 1 − λ_n; dyski {z : ρ(z, λ_n) < r}.
