@@ -1209,15 +1209,19 @@
   // pojawia się, gdy poprzednia skończy animację. U góry orbita φ_n(z_0) na tle siatki obrazów okręgów
   // i promieni, u dołu płaszczyzna λ we wspólnej skali (okrąg jednostkowy kropkowany). Animacja nie jest
   // powtarzana; po ok. 58 s zostaje stan końcowy.
-  // Eliptyczny: a ≈ −0,19 + 0,16i (jak na slajdzie 10), φ'(a) = e^{2πiα}, α = (√5 − 1)/2, u(a) = 0,8;
-  //   punkty λ_n = u(a)φ'(a)^n pojawiają się razem z φ_n(z_0) i wypełniają okrąg |λ| = |u(a)|.
+  // Eliptyczny, dwie fazy, a ≈ −0,19 + 0,16i (jak na slajdzie 10), u(a) = 0,8:
+  //   1) φ'(a) = e^{2πiα}, α = (√5 − 1)/2; punkty λ_n = u(a)φ'(a)^n pojawiają się razem z φ_n(z_0)
+  //      i wypełniają okrąg |λ| = |u(a)|;
+  //   2) φ'(a) = e^{2πi/3}, φ_3 = id, u = 0,8(1 + 0,95φ_a), φ_a(z) = (a − z)/(1 − āz); orbita z_0 ma trzy
+  //      punkty, u dołu wierzchołki u(a)ω^k; potem w dysku rośnie koło φ_a({|ζ| ⩽ s}) wokół a, a u dołu
+  //      płatki {λ : λ³ ∈ u_(3)(φ_a({|ζ| ⩽ s}))}; u_(3) = 0,512(1 + 0,857φ_a³), więc dla s = 1 to widmo.
   // Paraboliczny: a = 1, φ = C^{-1}(C(z) + 0,9i), C(z) = (1 + z)/(1 − z), u(z) = 0,85 + 0,35z;
   //   okrąg o promieniu ρ_n = |u_(n)(0)|^{1/n} zbiega do |u(a)| = 1,2 (n przyspiesza do 1000).
   // Hiperboliczny: φ(z) = (z + q)/(1 + qz), q = 0,3, a = 1 (przyciągający), b = −1, u(z) = 1 + 0,25z;
   //   okręgi ze średnich geometrycznych wzdłuż orbit w przód i wstecz zbiegają do |u(a)| = 1,25
   //   i |u(b)| = 0,75 (ℬ, 𝒟), potem pierścień dla H^p: r_+ = |u(a)|φ'(a)^{−1/p}, r_− = |u(b)|φ'(b)^{−1/p},
   //   p od 12 do 2.
-  const SPEC = { elliptic: 0, parabolic: 17, hyperbolic: 34.6, end: 58 };
+  const SPEC = { elliptic: 0, parabolic: 20, hyperbolic: 37.6, end: 61 };
   factories['spectrum-summary'] = function (root) {
     const type = root.getAttribute('data-type');
     const C = { ink: '#0d2846', circle: '#638A9E', ray: '#668397', gold: '#C49A5A', rep: '#AA765E', blue: '#2E708F', paper: '#fffefa' };
@@ -1243,10 +1247,11 @@
     const gline = (pts, ray) => svg('path', { d: line(pts), stroke: ray ? C.ray : C.circle, 'stroke-width': 1, opacity: ray ? 0.6 : 0.72 }, grid);
     const range = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
     const cay = w => cdiv(csub(w, [1, 0]), cadd(w, [1, 0]));   // C^{-1}: prawa półpłaszczyzna → 𝔻
-    let orbit, orbitCurve, fixed;
+    let orbit, orbitCurve, fixed, M = null;
     const th = -2 * Math.PI * (3 - Math.sqrt(5)) / 2;          // e^{iθ} = e^{2πiα}, obrót o −137,5°
     if (type === 'elliptic') {
-      const A = [-0.19, 0.16], M = z => cdiv(csub(A, z), csub([1, 0], cmul([A[0], -A[1]], z)));
+      const A = [-0.19, 0.16];
+      M = z => cdiv(csub(A, z), csub([1, 0], cmul([A[0], -A[1]], z)));   // φ_a, inwolucja
       [0.21, 0.38, 0.55, 0.72, 0.87].forEach(r => gline(range(120, s => M(cmul([r, 0], cexp(TAU * s))))));
       for (let k = 0; k < 12; k++) gline(range(60, s => M(cmul([0.006 + 0.9 * s, 0], cexp(k * TAU / 12)))), true);
       orbit = x => M(cmul([0.62, 0], cexp(x * th)));
@@ -1314,26 +1319,79 @@
     const start = SPEC[type];
     let draw;
     if (type === 'elliptic') {
-      // x rośnie o 1 co 0,7 s: przejście 0,6 s (ease), krótki postój.
-      const ua = 0.8, N = 21, T0 = 1.0, DT = 0.7, TE = T0 + (N - 1) * DT;
-      const sweep = target(ua);
-      const top = [], low = [];
+      // Faza 1: x rośnie o 1 co 0,6 s (przejście z ease, krótki postój). Faza 2: obrót rzędu 3.
+      const ua = 0.8, N = 13, T0 = 1.0, DT = 0.6, TE = T0 + (N - 1) * DT;
+      const TX = 10.2, T2 = 11.4, DT2 = 0.8, TG = 14.4, TG1 = 19.0;
+      const th2 = TAU / 3, E3 = Math.pow(0.95, 3);
+      ring(ua, { stroke: C.gold, 'stroke-width': 1, 'stroke-dasharray': '3 4', opacity: 0.8 });
+      const bold = ring(ua, { stroke: C.gold, 'stroke-width': 2.6, pathLength: 100, 'stroke-dasharray': '100 100', 'stroke-dashoffset': 100 });
+      const shade = svg('path', { fill: C.gold, 'fill-opacity': 0.14, stroke: C.gold, 'stroke-width': 1.4, opacity: 0 }, root);
+      root.insertBefore(shade, dotsTop);
+      const petals = [0, 1, 2].map(() => {
+        const e = svg('path', { fill: C.gold, 'fill-opacity': 0.3, stroke: C.gold, 'stroke-width': 1.6, 'stroke-linejoin': 'round', opacity: 0 }, root);
+        root.insertBefore(e, dotsLow);
+        return e;
+      });
+      const top = [], low = [], top2 = [], low2 = [];
       for (let k = 0; k < N; k++) {
-        let [x, y] = D(orbit(k)); top.push(dot(dotsTop, x, y, 2.8, C.gold));
+        const [x, y] = D(orbit(k)); top.push(dot(dotsTop, x, y, 2.8, C.gold));
         low.push(dot(dotsLow, lx + S * ua * Math.cos(k * th), ly - S * ua * Math.sin(k * th), 2.8, C.gold));
       }
+      const orbit2 = x => M(cmul([0.62, 0], cexp(x * th2)));
+      for (let k = 0; k < 3; k++) {
+        const [x, y] = D(orbit2(k)); top2.push(dot(dotsTop, x, y, 3.4, C.gold));
+        low2.push(dot(dotsLow, lx + S * ua * Math.cos(k * th2), ly - S * ua * Math.sin(k * th2), 3.6, C.gold));
+      }
+      // Płatek k: λ = u(a)·(1 + 0,729·w)^{1/3}·ω^k, |w| = v (główna gałąź pierwiastka).
+      const petal = (v, k) => {
+        let d = '';
+        for (let i = 0; i <= 72; i++) {
+          const t = TAU * i / 72, re = 1 + E3 * v * Math.cos(t), im = E3 * v * Math.sin(t);
+          const r = Math.cbrt(Math.hypot(re, im)), g = Math.atan2(im, re) / 3 + k * th2;
+          d += (i ? 'L' : 'M') + f1(lx + S * ua * r * Math.cos(g)) + ' ' + f1(ly - S * ua * r * Math.sin(g));
+        }
+        return d + 'Z';
+      };
       const mT = marker(movTop, C.blue), mL = marker(movLow, C.blue);
+      const fig = root.closest('.figure');
+      const ph1 = fig && fig.querySelector('[data-phase="1"]'), ph2 = fig && fig.querySelector('[data-phase="2"]');
       draw = tau => {
+        // Faza 1.
         const q = (tau - T0) / DT, k = clamp(Math.floor(q), 0, N - 1);
         const x = tau < T0 ? 0 : tau >= TE ? N - 1 : k + ease(clamp((q - k) / 0.85));
+        const out1 = 1 - clamp((tau - TX) / 0.8);
         for (let j = 0; j < N; j++) {
-          const o = (tau < T0 ? 0 : clamp((x - j) * 4 + 1)).toFixed(2);   // kropka pojawia się, gdy dochodzi do niej punkt
-          top[j].setAttribute('opacity', o); low[j].setAttribute('opacity', o);
+          const o = (tau < T0 ? 0 : clamp((x - j) * 4 + 1)) * out1;   // kropka pojawia się, gdy dochodzi do niej punkt
+          top[j].setAttribute('opacity', o.toFixed(2)); low[j].setAttribute('opacity', o.toFixed(2));
         }
-        const a = clamp((tau - T0 + 0.5) / 0.5) * (1 - clamp((tau - TE - 1.6) / 0.6));
-        let [px, py] = D(orbit(x)); place(mT, px, py, a);
-        place(mL, lx + S * ua * Math.cos(x * th), ly - S * ua * Math.sin(x * th), a);
-        sweep(ease(clamp((tau - TE - 0.3) / 1.2)));
+        set(bold, { 'stroke-dashoffset': f1(100 * (1 - ease(clamp((tau - TE - 0.3) / 1.2)))), opacity: out1.toFixed(2) });
+        // Faza 2: trzy kroki o 120°, potem rosnące koło wokół a i płatki.
+        const q2 = (tau - T2) / DT2, k2 = clamp(Math.floor(q2), 0, 3);
+        const x2 = tau < T2 ? 0 : q2 >= 3 ? 3 : k2 + ease(clamp((q2 - k2) / 0.75));
+        for (let j = 0; j < 3; j++) {
+          const o = (tau < T2 - 0.4 ? 0 : clamp((x2 - j) * 4 + 1)).toFixed(2);
+          top2[j].setAttribute('opacity', o); low2[j].setAttribute('opacity', o);
+        }
+        if (tau < TX) {
+          const a = clamp((tau - T0 + 0.5) / 0.5) * (1 - clamp((tau - TE - 1.0) / 0.6));
+          const [px, py] = D(orbit(x)); place(mT, px, py, a);
+          place(mL, lx + S * ua * Math.cos(x * th), ly - S * ua * Math.sin(x * th), a);
+        } else {
+          const a = clamp((tau - T2 + 0.4) / 0.4) * (1 - clamp((tau - TG) / 0.6));
+          const [px, py] = D(orbit2(x2)); place(mT, px, py, a);
+          place(mL, lx + S * ua * Math.cos(x2 * th2), ly - S * ua * Math.sin(x2 * th2), a);
+        }
+        const v = ease(clamp((tau - TG) / (TG1 - TG)));
+        if (v > 0.002) {
+          const sr = Math.cbrt(v);
+          set(shade, { d: line(range(96, t => M(cmul([sr, 0], cexp(TAU * t))))) + 'Z', opacity: 1 });
+          petals.forEach((e, kk) => set(e, { d: petal(v, kk), opacity: 1 }));
+        } else {
+          shade.setAttribute('opacity', 0);
+          petals.forEach(e => e.setAttribute('opacity', 0));
+        }
+        if (ph1) ph1.style.opacity = (1 - clamp((tau - TX) / 0.4)).toFixed(2);
+        if (ph2) ph2.style.opacity = clamp((tau - TX - 0.4) / 0.4).toFixed(2);
         setText(oN, String(Math.round(x)));
       };
     } else if (type === 'parabolic') {

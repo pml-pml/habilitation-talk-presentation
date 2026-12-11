@@ -1229,5 +1229,10 @@ html, body {
 .reveal .spectra-col .readout { font-size: 15px; gap: 3px 10px; margin-top: 0; }
 .reveal .spectra-col .readout > span { flex-basis: 100%; }
 .reveal .spectra-col .readout .val { min-width: 2.2em; }
+/* Kolumna eliptyczna: dwa zestawy odczytów w tym samym miejscu (faza 1 i faza 2), przełączane w fabryce. */
+.reveal .spectra-col .readout--phases { display: grid; }
+.reveal .spectra-col .readout--phases > .ph { grid-area: 1 / 1; display: flex; flex-wrap: wrap; gap: 3px 10px; align-content: start; }
+.reveal .spectra-col .readout--phases > .ph > span { flex-basis: 100%; }
+.reveal .spectra-col .readout--phases > .ph[data-phase="2"] { opacity: 0; }
 .reveal .spectra-col .lg-gold { color: #8a6534; }
 .reveal .spectra-col .lg-blue { color: #2E708F; }

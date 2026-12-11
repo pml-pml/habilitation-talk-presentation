@@ -559,11 +559,18 @@
   <div class="spectra-grid">
     <figure class="figure spectra-col enter">
       <div class="thm-head"><span class="thm-label">Automorfizmy eliptyczne</span></div>
-      <svg class="anim" data-anim="spectrum-summary" data-type="elliptic" viewBox="0 0 360 400" role="img" aria-label="U góry orbita automorfizmu eliptycznego na okręgu wokół punktu stałego a; u dołu liczby u(a)φ′(a)ⁿ wypełniające okrąg o promieniu |u(a)|"></svg>
-      <div class="readout readout--tight">
-        <span>\(|u(a)|=0{,}8\), \(\varphi'(a)=e^{2\pi i\alpha}\), \(\alpha=\tfrac{\sqrt5-1}{2}\)</span>
-        <span>\(\lambda_n=u(a)\,\varphi'(a)^n\), \(n=\) <span class="val" data-out="n">0</span></span>
-        <span class="lg-gold">\(\mathcal B,\ \mathcal D,\ HX\colon\ \sigma=\{|\lambda|=|u(a)|\}\)</span>
+      <svg class="anim" data-anim="spectrum-summary" data-type="elliptic" viewBox="0 0 360 400" role="img" aria-label="U góry orbita automorfizmu eliptycznego na okręgu wokół punktu stałego a; u dołu liczby u(a)φ′(a)ⁿ wypełniające okrąg o promieniu |u(a)|, potem obrót rzędu 3 i trzy płatki widma wokół wierzchołków trójkąta"></svg>
+      <div class="readout readout--tight readout--phases">
+        <div class="ph" data-phase="1">
+          <span>\(|u(a)|=0{,}8\), \(\varphi'(a)=e^{2\pi i\alpha}\), \(\alpha=\tfrac{\sqrt5-1}{2}\)</span>
+          <span>\(\lambda_n=u(a)\,\varphi'(a)^n\), \(n=\) <span class="val" data-out="n">0</span></span>
+          <span class="lg-gold">\(\mathcal B,\ \mathcal D,\ HX\colon\ \sigma=\{|\lambda|=|u(a)|\}\)</span>
+        </div>
+        <div class="ph" data-phase="2">
+          <span>\(\varphi'(a)=e^{2\pi i/3}\), \(\varphi_3=\mathrm{id}\), \(u=0{,}8\,(1+0{,}95\,\varphi_a)\)</span>
+          <span>\(\varphi_a(z)=\frac{a-z}{1-\overline az}\), \(u_{(3)}=u\cdot(u\circ\varphi)\cdot(u\circ\varphi_2)\)</span>
+          <span class="lg-gold">\(\mathcal B,\ \mathcal D,\ HX\colon\ \sigma=\{\lambda^3\in u_{(3)}(\overline{\mathbb D})\}\)</span>
+        </div>
       </div>
     </figure>
     <figure class="figure spectra-col">
@@ -589,8 +596,9 @@
 <aside class="notes">
   <p><strong>Slajd 13/19 · Widma na przestrzeniach Hardy’ego, Dirichleta i Blocha</strong></p>
   <p><strong>Czas:</strong> 1:15 · <strong>na zegarze:</strong> 12:55–14:10</p>
-  <p>Podsumowanie trzech poprzednich slajdów. W&nbsp;każdej kolumnie u&nbsp;góry jest orbita \(z_0,\varphi(z_0),\varphi_2(z_0),\dots\) automorfizmu danego typu, u&nbsp;dołu płaszczyzna \(\lambda\) z&nbsp;widmem \(uC_\varphi\). Kropkowany okrąg to \(|\lambda|=1\); skala jest ta sama w&nbsp;trzech kolumnach. Kolumny pojawiają się kolejno, każda następna, gdy poprzednia skończy animację: eliptyczna od początku, paraboliczna po ok. 17 s, hiperboliczna po ok. 35 s; po ok. 58 s rysunki stoją. Kliknięcie rysunku zatrzymuje animację, klawisz R uruchamia ją od początku.</p>
+  <p>Podsumowanie trzech poprzednich slajdów. W&nbsp;każdej kolumnie u&nbsp;góry jest orbita \(z_0,\varphi(z_0),\varphi_2(z_0),\dots\) automorfizmu danego typu, u&nbsp;dołu płaszczyzna \(\lambda\) z&nbsp;widmem \(uC_\varphi\). Kropkowany okrąg to \(|\lambda|=1\); skala jest ta sama w&nbsp;trzech kolumnach. Kolumny pojawiają się kolejno, każda następna, gdy poprzednia skończy animację: eliptyczna od początku, paraboliczna po ok. 20 s, hiperboliczna po ok. 38 s; po ok. 61 s rysunki stoją. Kliknięcie rysunku zatrzymuje animację, klawisz R uruchamia ją od początku.</p>
   <p><strong>Automorfizmy eliptyczne.</strong> \(\varphi\) obraca dysk wokół punktu stałego \(a\) o&nbsp;kąt \(2\pi\alpha\), \(\alpha=\frac{\sqrt5-1}2\), więc orbita leży na jednym okręgu wokół \(a\). Niebieski punkt przechodzi do kolejnych punktów orbity i&nbsp;zostawia złote kropki; równocześnie na dole niebieski punkt obiega okrąg i&nbsp;zostawia liczby \(\lambda_n=u(a)\varphi'(a)^n\), gdzie \(\varphi'(a)=e^{2\pi i\alpha}\). Kąt jest niewymierny, więc te liczby leżą gęsto na okręgu \(|\lambda|=|u(a)|=0{,}8\) – to cały okrąg, narysowany na końcu ciągłą linią, jest widmem na \(\mathcal B\), \(\mathcal D\) i&nbsp;\(HX\). Dla \(u\equiv1\) liczby \(\varphi'(a)^n\) są wartościami własnymi \(C_\varphi\).</p>
+  <p>W&nbsp;drugiej fazie ten sam punkt stały \(a\), ale obrót o&nbsp;\(2\pi/3\): \(\varphi_3=\mathrm{id}\), orbita ma trzy punkty, a&nbsp;na dole pojawiają się wierzchołki trójkąta \(u(a)\omega^k\), \(\omega=e^{2\pi i/3}\). Wtedy \((uC_\varphi)^3=u_{(3)}C_{\varphi_3}\) jest mnożeniem przez \(u_{(3)}\), więc z&nbsp;twierdzenia o&nbsp;odwzorowaniu widmowym \(\sigma(uC_\varphi)=\{\lambda:\lambda^3\in u_{(3)}(\overline{\mathbb D})\}\). W&nbsp;animacji \(u=0{,}8\,(1+0{,}95\,\varphi_a)\), \(\varphi_a(z)=\frac{a-z}{1-\overline az}\), i&nbsp;\(u_{(3)}=0{,}512\,(1+0{,}95^3\varphi_a^3)\). W&nbsp;dysku rośnie koło wokół \(a\), a&nbsp;na dole z&nbsp;wierzchołków wyrastają płatki – pierwiastki trzeciego stopnia z&nbsp;wartości \(u_{(3)}\) na tym kole. Gdy koło wypełni dysk, trzy płatki są widmem. Widmo ma symetrię obrotową rzędu \(3\) i&nbsp;zależy od wartości \(u\) na całym \(\overline{\mathbb D}\), a&nbsp;nie tylko w&nbsp;punkcie stałym; \(u\) nie ma zer w&nbsp;\(\overline{\mathbb D}\), więc \(uC_\varphi\) jest odwracalny, a&nbsp;koło \(u_{(3)}(\overline{\mathbb D})\) nie zawiera zera, więc płatki są rozłączne.</p>
   <p><strong>Automorfizmy paraboliczne.</strong> Orbita zera biegnie po horocyklu do punktu stałego \(a=1\). Na dole niebieski okrąg ma promień</p>
   <p style="text-align: center">\[\rho_n=|u_{(n)}(0)|^{1/n},\qquad u_{(n)}=u\cdot(u\circ\varphi_1)\cdots(u\circ\varphi_{n-1}),\]</p>
   <p>czyli średnią geometryczną wartości \(|u|\) w&nbsp;pierwszych \(n\) punktach orbity. Ponieważ \(\varphi_k(0)\to a\), \(\rho_n\) dąży do \(|u(a)|=1{,}2\); zbieżność jest wolna, więc \(n\) rośnie w&nbsp;animacji coraz szybciej, do \(1000\) (\(\rho_{1000}\approx1{,}199\)). Na końcu złoty okrąg \(|\lambda|=1{,}2\) zastępuje niebieski; okrąg \(|\lambda|=|u(a)|\) jest widmem na \(\mathcal B\), \(\mathcal D\) i&nbsp;\(HX\). Tak szacujemy promień spektralny: \(r(uC_\varphi)\leqslant r(C_\varphi)\,\limsup_n\|u_{(n)}\|_\infty^{1/n}\), a&nbsp;\(r(C_\varphi)=1\).</p>
