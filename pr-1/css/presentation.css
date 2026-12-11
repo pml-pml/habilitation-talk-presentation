@@ -941,6 +941,20 @@ html, body {
   .reveal .slides section .diagram-wrap .node.pop { transform: translate(-50%, -50%) !important; }
 }
 
+/* Podgląd bieżącego i następnego slajdu w oknie prelegenta (iframe z parametrem „receiver”;
+   klasa ustawiana w js/animations.js): stan końcowy, bez ruchu – mniej pracy dla przeglądarki. */
+.is-receiver .reveal .slides section .enter,
+.is-receiver .reveal .slides section svg.diagram .draw,
+.is-receiver .reveal .slides section svg.diagram .pop,
+.is-receiver .reveal .slides section .diagram-wrap .pop,
+.is-receiver .reveal .overview svg.links path {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  stroke-dashoffset: 0 !important;
+}
+.is-receiver .reveal .slides section .diagram-wrap .node.pop { transform: translate(-50%, -50%) !important; }
+
 @media (max-width: 720px) {
   :root { --deck-body: 26px; --deck-h1: 54px; }
   .reveal .title-layout { grid-template-columns: minmax(0, 1fr) 250px; }
@@ -1180,6 +1194,7 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .reveal .slides > section.present:not(:first-child):not(.closing)::after { animation: none; }
 }
+.is-receiver .reveal .slides > section.present:not(:first-child):not(.closing)::after { animation: none; }
 .reveal .closing-copy .thanks.closing-thesis { text-align: left; font-size: 15.5px; font-weight: 600; line-height: 1.35; margin-top: 20px; white-space: nowrap; }
 /* Slajd 3: ramki wchodzą kolejno co 0,8 s: definicje, okno animacji, przykłady */
 .reveal .slides section.present .split--spaces .enter { animation-duration: 0.9s; animation-delay: calc(var(--i, 0) * 0.8s + 0.3s); }

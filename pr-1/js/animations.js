@@ -12,6 +12,11 @@
   const NS = 'http://www.w3.org/2000/svg';
   const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const PRINT = /print-pdf/i.test(window.location.search);
+  // Podgląd bieżącego i następnego slajdu w oknie prelegenta (iframe z parametrem „receiver”):
+  // bez animacji, tylko kadr statyczny – inaczej każda animacja liczyłaby się trzy razy.
+  const RECEIVER = /(\?|&)receiver/i.test(window.location.search);
+  const STATIC = REDUCED || PRINT || RECEIVER;
+  if (RECEIVER) document.documentElement.classList.add('is-receiver');   // CSS: wejścia i pasek postępu bez ruchu
   const TAU = 2 * Math.PI;
 
   /* ---------------- narzędzia ---------------- */
@@ -188,6 +193,8 @@
     }
     return {
       poster: 60,
+      // Po dojściu ostatniej linii rysunek się nie zmienia.
+      get end() { return items.length ? Math.max(...items.map(it => it.start)) + dur : Infinity; },
       start() { layout(); },
       frame,
       relayout() { layout(); }
@@ -1455,6 +1462,7 @@
     const fig = root.closest('.figure');
     return {
       poster: SPEC.end,
+      end: SPEC.end,
       pausable: true,
       frame(t) {
         if (start > 0 && fig) {
@@ -1784,6 +1792,8 @@
   let running = [];
   let t0 = 0;
   let raf = 0;
+  let last = -1;       // czas ostatniej narysowanej klatki (ms)
+  let dirty = true;    // po zatrzymaniu rysujemy tylko wtedy, gdy coś się zmieniło
 
   let paused = false, pauseT = 0;
 
@@ -1797,19 +1807,40 @@
       for (const inst of running) if (inst.anim.resume) inst.anim.resume();
     }
     paused = p;
+    dirty = true;
     for (const inst of running) {
       const fig = inst.el.closest('.figure');
       if (fig) fig.classList.toggle('is-paused', p);
     }
+    if (!paused && !raf && running.length) raf = window.requestAnimationFrame(loop);
+  }
+
+  // Rysuje klatkę w chwili t; animacja z polem end po jego przekroczeniu rysuje się jeszcze raz i odpada.
+  function draw(t) {
+    let live = 0;
+    for (const inst of running) {
+      if (inst.done) continue;
+      const end = inst.anim.end;
+      const fin = end != null && isFinite(end) && t >= end + 0.5;
+      try { inst.anim.frame(fin ? end + 0.5 : t); } catch (e) { console.error('Animacja', inst.name, e); }
+      if (fin) inst.done = true; else live++;
+    }
+    return live;
   }
 
   function loop(now) {
-    // Znacznik czasu klatki może być wcześniejszy niż t0.
-    const t = paused ? pauseT : Math.max(0, (now - t0) / 1000);
-    for (const inst of running) {
-      try { inst.anim.frame(t); } catch (e) { console.error('Animacja', inst.name, e); }
+    raf = 0;
+    // Najwyżej ok. 60 klatek na sekundę, także na monitorach 120–144 Hz.
+    if (now - last < 15) { raf = window.requestAnimationFrame(loop); return; }
+    last = now;
+    if (paused) {
+      if (dirty) { draw(pauseT); dirty = false; }
+      raf = window.requestAnimationFrame(loop);
+      return;
     }
-    raf = window.requestAnimationFrame(loop);
+    const live = draw(Math.max(0, (now - t0) / 1000));
+    // Wszystkie animacje slajdu skończone: pętla staje (R albo ponowne wejście uruchamia ją od nowa).
+    if (live) raf = window.requestAnimationFrame(loop);
   }
 
   function stop() {
@@ -1820,15 +1851,29 @@
   function activate(section) {
     stop();
     setPaused(false);
+    stop();
     running = instances.filter(i => i.section === section);
-    for (const inst of running) if (inst.anim.start) inst.anim.start();
+    for (const inst of running) { inst.done = false; if (inst.anim.start) inst.anim.start(); }
     if (!running.length) return;
-    if (REDUCED || PRINT) {
+    if (STATIC) {
       for (const inst of running) inst.anim.frame(inst.anim.poster || 0);
       return;
     }
     t0 = performance.now();
+    last = -1;
     raf = window.requestAnimationFrame(loop);
+  }
+
+  // Po zmianie rozmiaru: przeliczenie układu i jedna klatka dla animacji, które już stoją.
+  function redraw() {
+    instances.forEach(i => i.anim.relayout && i.anim.relayout());
+    if (STATIC) { for (const inst of running) inst.anim.frame(inst.anim.poster || 0); return; }
+    dirty = true;
+    if (!raf && running.length) {
+      for (const inst of running) inst.done = false;
+      const live = draw(paused ? pauseT : now_());
+      if (live && !paused) raf = window.requestAnimationFrame(loop);
+    }
   }
 
   function init() {
@@ -1849,9 +1894,10 @@
         if (anim.pausable) {
           el.style.cursor = 'pointer';
           el.addEventListener('click', ev => {
-            if (!running.includes(inst) || REDUCED || PRINT) return;
+            if (!running.includes(inst) || STATIC) return;
             const wasPaused = paused;
             if (!paused) setPaused(true);
+            dirty = true;
             if (anim.click && anim.click(ev, pauseT)) return;
             if (wasPaused) setPaused(false);
           });
@@ -1860,9 +1906,9 @@
     });
     activate(window.Reveal.getCurrentSlide());
     window.Reveal.on('slidechanged', ev => activate(ev.currentSlide));
-    window.Reveal.on('resize', () => instances.forEach(i => i.anim.relayout && i.anim.relayout()));
+    window.Reveal.on('resize', redraw);
     if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
-      window.MathJax.startup.promise.then(() => instances.forEach(i => i.anim.relayout && i.anim.relayout()));
+      window.MathJax.startup.promise.then(redraw);
     }
     window.Reveal.addKeyBinding({ keyCode: 82, key: 'R', description: 'Animacja od początku' },
       () => activate(window.Reveal.getCurrentSlide()));

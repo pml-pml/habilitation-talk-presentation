@@ -14,6 +14,8 @@
   const TYPES = new Set(['elliptic', 'parabolic', 'hyperbolic']);
   const reduceMotion = !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
   const print = new URLSearchParams(location.search).has('print-pdf');
+  // Podgląd w oknie prelegenta (iframe z parametrem „receiver”): tylko kadr statyczny.
+  const receiver = new URLSearchParams(location.search).has('receiver');
   const TAU = 2 * Math.PI;
   const cx = 280, cy = 265, R = 204;
   const z = (re, im = 0) => ({re, im});
@@ -180,13 +182,19 @@
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
   }
+  let lastPaint = -1;
   function tick(stamp) {
     const active = instances.find(x => x.active);
     if (!active) { raf = 0; return; }
+    // Zatrzymana animacja nie przelicza klatek; kliknięcie uruchamia pętlę ponownie.
+    if (active.paused) { raf = 0; return; }
     if (active.last === null) active.last = stamp;
+    // Najwyżej ok. 60 klatek na sekundę, także na monitorach 120–144 Hz.
+    if (stamp - lastPaint < 15) { raf = requestAnimationFrame(tick); return; }
+    lastPaint = stamp;
     const dt = Math.max(0, (stamp - active.last) / 1000);
     active.last = stamp;
-    if (!active.paused && !document.hidden) active.elapsed += dt;
+    if (!document.hidden) active.elapsed += dt;
     const seconds = active.type === 'elliptic'
       ? active.elapsed % active.period : Math.min(active.duration, active.elapsed);
     const phase = active.type === 'elliptic'
@@ -210,7 +218,7 @@
     }
     const active = instances.find(x => x.active);
     if (!active) return;
-    if (reduceMotion || print) {
+    if (reduceMotion || print || receiver) {
       const poster = active.type === 'elliptic' ? .3 : .8;
       active.render(poster, active.duration * poster);
       return;
@@ -224,7 +232,7 @@
         if (!inst) continue;
         instances.push(inst);
         function toggle() {
-          if (!inst.active || reduceMotion || print) return;
+          if (!inst.active || reduceMotion || print || receiver) return;
           inst.paused = !inst.paused;
           inst.last = null;
           inst.figure.classList.toggle('disk-auto-paused', inst.paused);
