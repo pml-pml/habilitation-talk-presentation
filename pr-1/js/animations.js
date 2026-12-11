@@ -105,7 +105,7 @@
     const links = box.querySelector('svg.links');
     const papers = box.querySelector('.papers');
     // Linie biegną kolejno od pracy do tematu; t0 — początek, dur — czas jednej linii.
-    const t0 = 0.9, dur = 1.8, gap = 1.2;
+    const t0 = 0.9, dur = 3.0, gap = 2.0;
     // Półkola między tematami, od kropek, do których dochodzą linie: [od, do, promień poziomy].
     // Operatory Carlesona → wagowe operatory złożenia; przestrzenie Hardy’ego → wagowe operatory złożenia.
     const ARCS = [[0, 1, 44], [2, 1, 44]];
