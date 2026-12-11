@@ -1212,9 +1212,9 @@
   // Eliptyczny, dwie fazy, a ≈ −0,19 + 0,16i (jak na slajdzie 10), u(a) = 0,8:
   //   1) φ'(a) = e^{2πiα}, α = (√5 − 1)/2; punkty λ_n = u(a)φ'(a)^n pojawiają się razem z φ_n(z_0)
   //      i wypełniają okrąg |λ| = |u(a)|;
-  //   2) φ'(a) = e^{2πi/3}, φ_3 = id, u = 0,8(1 + 0,95φ_a), φ_a(z) = (a − z)/(1 − āz); orbita z_0 ma trzy
+  //   2) φ'(a) = e^{2πi/3}, φ_3 = id, u = 0,8(1 + 0,99φ_a), φ_a(z) = (a − z)/(1 − āz); orbita z_0 ma trzy
   //      punkty, u dołu wierzchołki u(a)ω^k; potem w dysku rośnie koło φ_a({|ζ| ⩽ s}) wokół a, a u dołu
-  //      płatki {λ : λ³ ∈ u_(3)(φ_a({|ζ| ⩽ s}))}; u_(3) = 0,512(1 + 0,857φ_a³), więc dla s = 1 to widmo.
+  //      płatki {λ : λ³ ∈ u_(3)(φ_a({|ζ| ⩽ s}))}; u_(3) = 0,512(1 + 0,970φ_a³), więc dla s = 1 to widmo.
   // Paraboliczny: a = 1, φ = C^{-1}(C(z) + 0,9i), C(z) = (1 + z)/(1 − z), u(z) = 0,85 + 0,35z;
   //   okrąg o promieniu ρ_n = |u_(n)(0)|^{1/n} zbiega do |u(a)| = 1,2 (n przyspiesza do 1000).
   // Hiperboliczny: φ(z) = (z + q)/(1 + qz), q = 0,3, a = 1 (przyciągający), b = −1, u(z) = 1 + 0,25z;
@@ -1322,7 +1322,7 @@
       // Faza 1: x rośnie o 1 co 0,6 s (przejście z ease, krótki postój). Faza 2: obrót rzędu 3.
       const ua = 0.8, N = 13, T0 = 1.0, DT = 0.6, TE = T0 + (N - 1) * DT;
       const TX = 10.2, T2 = 11.4, DT2 = 0.8, TG = 14.4, TG1 = 19.0;
-      const th2 = TAU / 3, E3 = Math.pow(0.95, 3);
+      const th2 = TAU / 3, E3 = Math.pow(0.99, 3);
       ring(ua, { stroke: C.gold, 'stroke-width': 1, 'stroke-dasharray': '3 4', opacity: 0.8 });
       const bold = ring(ua, { stroke: C.gold, 'stroke-width': 2.6, pathLength: 100, 'stroke-dasharray': '100 100', 'stroke-dashoffset': 100 });
       const shade = svg('path', { fill: C.gold, 'fill-opacity': 0.14, stroke: C.gold, 'stroke-width': 1.4, opacity: 0 }, root);
@@ -1345,8 +1345,8 @@
       // Płatek k: λ = u(a)·(1 + 0,729·w)^{1/3}·ω^k, |w| = v (główna gałąź pierwiastka).
       const petal = (v, k) => {
         let d = '';
-        for (let i = 0; i <= 72; i++) {
-          const t = TAU * i / 72, re = 1 + E3 * v * Math.cos(t), im = E3 * v * Math.sin(t);
+        for (let i = 0; i <= 180; i++) {
+          const t = TAU * i / 180, re = 1 + E3 * v * Math.cos(t), im = E3 * v * Math.sin(t);
           const r = Math.cbrt(Math.hypot(re, im)), g = Math.atan2(im, re) / 3 + k * th2;
           d += (i ? 'L' : 'M') + f1(lx + S * ua * r * Math.cos(g)) + ' ' + f1(ly - S * ua * r * Math.sin(g));
         }
