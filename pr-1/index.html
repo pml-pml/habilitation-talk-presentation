@@ -145,52 +145,7 @@
 </aside>
 </section>
 
-<!-- 04. Podobieństwa i różnice · 1:00 · od 2:45 do 3:45 -->
-<section data-slide-topic="Podobieństwa i różnice" data-duration-seconds="60" data-timing="60">
-<div class="slide-content">
-  <p class="eyebrow">Podobieństwa i&nbsp;różnice</p>
-  <h2>Przestrzenie Hardy’ego, Dirichleta i&nbsp;Blocha</h2>
-  <div class="compare">
-    <div class="thm compare-common enter">
-      <div class="thm-head"><span class="thm-label">Wspólne własności</span></div>
-      <ul class="gold-list">
-        <li>przestrzenie Banacha funkcji holomorficznych na \(\mathbb D\) zawierające wielomiany; funkcjonały \(f\mapsto f(z)\) są ograniczone</li>
-        <li>obroty \(f\mapsto f(e^{i\theta}\,\cdot\,)\) są izometriami</li>
-        <li>multiplikatory należą do \(H^\infty\)</li>
-        <li>\(C_\varphi\) jest ograniczony i&nbsp;odwracalny dla każdego \(\varphi\in\operatorname{Aut}(\mathbb D)\)</li>
-      </ul>
-    </div>
-    <div class="thm compare-diff enter">
-      <div class="thm-head"><span class="thm-label">Różnice</span></div>
-      <table class="compare-table">
-        <thead>
-          <tr><th></th><th>\(HX\)</th><th>\(\mathcal D\)</th><th>\(\mathcal B\)</th></tr>
-        </thead>
-        <tbody>
-          <tr class="enter enter-row"><th>norma</th><td>wartości brzegowe: \(\|f^*\|_X\)</td><td>pochodna: \(\int_{\mathbb D}|f'|^2\,dA\)</td><td>pochodna: \(\sup_{z}(1-|z|^2)|f'(z)|\)</td></tr>
-          <tr class="enter enter-row"><th>\(C_\psi\), \(\psi\in\operatorname{Aut}(\mathbb D)\)</th><td>\(\|C_\psi\|_{H^p}=\bigl(\frac{1+|\psi(0)|}{1-|\psi(0)|}\bigr)^{1/p}\)</td><td>\(\int_{\mathbb D}|(f\circ\psi)'|^2\,dA\)<br>\(\quad=\int_{\mathbb D}|f'|^2\,dA\)</td><td>\(\sup_z(1-|z|^2)|(f\circ\psi)'(z)|\)<br>\(\quad=\sup_z(1-|z|^2)|f'(z)|\)</td></tr>
-          <tr class="enter enter-row"><th>\(\|\delta_z\|\)</th><td>\(\asymp1/\phi_X(1-|z|)\)</td><td>\(\asymp\bigl(\log\frac{e}{1-|z|^2}\bigr)^{1/2}\)</td><td>\(\asymp\log\frac{e}{1-|z|^2}\)</td></tr>
-          <tr class="enter enter-row"><th>\(C_\varphi\), \(\varphi\colon\mathbb D\to\mathbb D\)</th><td>zawsze ograniczony</td><td>nie zawsze ograniczony</td><td>zawsze ograniczony</td></tr>
-          <tr class="enter enter-row"><th>multiplikatory</th><td>\(H^\infty\), \(\|M_u\|=\|u\|_\infty\)</td><td>właściwa podalgebra \(H^\infty\)</td><td>właściwa podalgebra \(H^\infty\)</td></tr>
-          <tr class="enter enter-row"><th>wielomiany gęste</th><td>gdy \(X\) porządkowo ciągła</td><td>tak</td><td>nie; domknięcie to \(\mathcal B_0\)</td></tr>
-          <tr class="enter enter-row"><th>zawierania</th><td>\(H^\infty\subset HX\subset H^1\)</td><td>\(\mathcal D\subset H^2\cap\mathcal B\)</td><td>\(H^\infty\subset\mathcal B\), \(\mathcal B\not\subset H^1\)</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-<aside class="notes">
-  <p><strong>Slajd 4/19 · Podobieństwa i różnice</strong></p>
-  <p><strong>Czas:</strong> 1:00 · <strong>na zegarze:</strong> 2:45–3:45</p>
-  <p>Tutaj przedstawiam wspólne cechy i&nbsp;różnice między badanymi przestrzeniami. Z&nbsp;tabeli omawiam trzy wiersze: funkcjonały ewaluacji, ograniczoność operatora złożenia i&nbsp;multiplikatory.</p>
-  <p><strong>Funkcjonały ewaluacji.</strong> Norma \(\delta_z\) mówi, jak szybko funkcje z&nbsp;przestrzeni mogą rosnąć przy brzegu: w&nbsp;\(HX\) jak \(1/\phi_X(1-|z|)\), dla \(H^p\) jak \((1-|z|^2)^{-1/p}\), w&nbsp;\(\mathcal D\) i&nbsp;\(\mathcal B\) tylko logarytmicznie.</p>
-  <p><strong>Ograniczoność operatora złożenia.</strong> Na \(HX\) i&nbsp;\(\mathcal B\) każdy operator złożenia jest ograniczony, na \(\mathcal D\) nie: jeśli \(\varphi\) jest funkcją wewnętrzną, która nie jest skończonym iloczynem Blaschkego, to \(\varphi=C_\varphi(z)\notin\mathcal D\). Na \(\mathcal B\) wynika to z&nbsp;lematu Schwarza–Picka. Na \(H^1\) i&nbsp;\(H^\infty\) – z&nbsp;zasady podporządkowania Littlewooda; para \((H^1,H^\infty)\) jest \(K\)-domknięta w&nbsp;\((L^1,L^\infty)\) (Jones), a&nbsp;przestrzeń symetryczna z&nbsp;własnością Fatou jest postaci \(K_\Phi(L^1,L^\infty)\), więc \(HX=K_\Phi(H^1,H^\infty)\) i&nbsp;\(C_\varphi\) jest ograniczony na \(HX\).</p>
-  <p><strong>Multiplikatory.</strong> Na \(HX\) multiplikatorami są wszystkie funkcje z&nbsp;\(H^\infty\), z&nbsp;normą \(\|u\|_\infty\). Na \(\mathcal D\) i&nbsp;\(\mathcal B\) mnożenie zmienia pochodną, więc potrzebny jest dodatkowy warunek na \(u'\): dla \(\mathcal B\) \(\sup_z(1-|z|^2)|u'(z)|\log\frac{e}{1-|z|^2}&lt;\infty\) (Arazy, Brown–Shields), dla \(\mathcal D\) – \(|u'|^2\,dA\) jest miarą Carlesona dla \(\mathcal D\) (Stegenga).</p>
-  <p>Wiersz „norma”: \(\|f\|_{HX}=\|f^*\|_X\) dla \(X\) z&nbsp;własnością Fatou; ogólnie \(\|f\|_{HX}=\|f^*\|_{X''}\).</p>
-</aside>
-</section>
-
-<!-- 05. Ciągi interpolacyjne · 1:05 · od 3:45 do 4:50 -->
+<!-- 04. Ciągi interpolacyjne · 1:05 · od 2:45 do 3:50 -->
 <section data-slide-topic="Ciągi interpolacyjne" data-duration-seconds="65" data-timing="65">
 <div class="slide-content">
   <p class="eyebrow">Suriektywność operatorów Carlesona</p>
@@ -230,8 +185,8 @@
   </div>
 </div>
 <aside class="notes">
-  <p><strong>Slajd 5/19 · Ciągi interpolacyjne</strong></p>
-  <p><strong>Czas:</strong> 1:05 · <strong>na zegarze:</strong> 3:45–4:50</p>
+  <p><strong>Slajd 4/19 · Ciągi interpolacyjne</strong></p>
+  <p><strong>Czas:</strong> 1:05 · <strong>na zegarze:</strong> 2:45–3:50</p>
   <p>Ciąg jest interpolacyjny dla \(H^\infty\), gdy operator Carlesona jest suriekcją. Carleson: warunkiem jest jednostajne oddzielenie, czyli warunek w&nbsp;geometrii hiperbolicznej dysku.</p>
   <p><strong>Animacja.</strong> 1. Ciąg \(\lambda_n=1-2^{-n}\): punkty zagęszczają się przy \(1\), ale dyski pseudohiperboliczne o&nbsp;promieniu \(0{,}15\) wokół nich są rozłączne. Prawy panel powiększa otoczenie punktu \(1\) aż do ×2048 i&nbsp;przy każdym powiększeniu obraz jest taki sam. W&nbsp;pasku \(|\lambda_{k+1}-\lambda_k|\to0\), a&nbsp;\(\rho(\lambda_k,\lambda_{k+1})\to\frac13\), \(\delta_k\) pozostaje większe od \(0{,}014\). Ciąg jest jednostajnie oddzielony, więc interpolacyjny.<br>2. Ciąg \(\lambda_n=1-2^{-\sqrt n}\): ten sam przebieg, ale przy kolejnych powiększeniach punktów jest coraz więcej, a&nbsp;dyski nachodzą na siebie. W&nbsp;pasku \(\rho(\lambda_k,\lambda_{k+1})\to0\) i&nbsp;\(\delta_k\to0\). To ciąg Blaschkego, ale nie jest interpolacyjny.</p>
   <p>Shapiro i&nbsp;Shields przenieśli twierdzenie na \(H^p\). Pytanie na dole: czy suriektywność przenosi się z&nbsp;\(H^p\) i&nbsp;\(H^q\) na przestrzenie pośrednie?</p>
@@ -240,7 +195,7 @@
 </section>
 
 
-<!-- 06. Ciągi interpolacyjne przestrzeni interpolacyjnych · 1:20 · od 4:50 do 6:10 -->
+<!-- 05. Ciągi interpolacyjne przestrzeni interpolacyjnych · 1:20 · od 3:50 do 5:10 -->
 <section data-slide-topic="Ciągi interpolacyjne przestrzeni interpolacyjnych" data-duration-seconds="80" data-timing="80">
 <div class="slide-content">
   <p class="eyebrow">Suriektywność operatorów Carlesona</p>
@@ -298,16 +253,16 @@
   </div>
 </div>
 <aside class="notes">
-  <p><strong>Slajd 6/19 · Ciągi interpolacyjne przestrzeni interpolacyjnych</strong></p>
-  <p><strong>Czas:</strong> 1:20 · <strong>na zegarze:</strong> 4:50–6:10</p>
-  <p><strong>Do powiedzenia.</strong> Odpowiedź na pytanie ze slajdu 5 jest twierdząca: dla przestrzeni \(X=F(L^p,L^q)\) suriektywność \(T_\lambda\) na \(H^p\) i&nbsp;\(H^q\) przenosi się na \(HX\), a&nbsp;obrazem jest \(F(\ell^p(\nu),\ell^q(\nu))\). Potrzebny jest funktor dualny w&nbsp;sensie Köthego – pojęcie wprowadzone w&nbsp;[6]; mają go metoda rzeczywista, \(K\)-metoda, \(J\)-metoda i&nbsp;funktor dolny Calderóna–Łozanowskiego. Szczególne przypadki: przestrzenie Hardy’ego–Lorentza i&nbsp;Hardy’ego–Orlicza. Wynik Shapiro i&nbsp;Shieldsa o&nbsp;ciągach interpolacyjnych dla \(H^p\) udowodniliśmy w&nbsp;[6] na nowo, odwołując się tylko do oryginalnego twierdzenia Carlesona dla \(H^\infty\); resztę daje dualność i&nbsp;interpolacja operatorów [6, Thm.&nbsp;6].</p>
+  <p><strong>Slajd 5/19 · Ciągi interpolacyjne przestrzeni interpolacyjnych</strong></p>
+  <p><strong>Czas:</strong> 1:20 · <strong>na zegarze:</strong> 3:50–5:10</p>
+  <p><strong>Do powiedzenia.</strong> Odpowiedź na pytanie ze slajdu 4 jest twierdząca: dla przestrzeni \(X=F(L^p,L^q)\) suriektywność \(T_\lambda\) na \(H^p\) i&nbsp;\(H^q\) przenosi się na \(HX\), a&nbsp;obrazem jest \(F(\ell^p(\nu),\ell^q(\nu))\). Potrzebny jest funktor dualny w&nbsp;sensie Köthego – pojęcie wprowadzone w&nbsp;[6]; mają go metoda rzeczywista, \(K\)-metoda, \(J\)-metoda i&nbsp;funktor dolny Calderóna–Łozanowskiego. Szczególne przypadki: przestrzenie Hardy’ego–Lorentza i&nbsp;Hardy’ego–Orlicza. Wynik Shapiro i&nbsp;Shieldsa o&nbsp;ciągach interpolacyjnych dla \(H^p\) udowodniliśmy w&nbsp;[6] na nowo, odwołując się tylko do oryginalnego twierdzenia Carlesona dla \(H^\infty\); resztę daje dualność i&nbsp;interpolacja operatorów [6, Thm.&nbsp;6].</p>
   <p>Ciąg \(\lambda\) nazywamy \(E\)-interpolacyjnym dla \(X\subset H(\mathbb D)\), gdy \(E\subseteq\{(f(\lambda_n)):f\in X\}\), czyli gdy \(T_\lambda\colon X\to E\) jest suriekcją.</p>
   <p>Funktory: dla \(H^{p,q}\) metoda rzeczywista \((\cdot)_{\theta,q}\) na parze \((L^{p_0},L^{p_1})\); dla \(H^\phi\) funktor \(F=(\rho_\ell)^\circ\) na parze \((L^1,L^\infty)\), gdzie \(\rho(s,t)=t\phi^{-1}(s/t)\), a&nbsp;funktorem dualnym do \(\rho_\ell\) jest \((\widehat\rho)_\ell\) (wzór Łozanowskiego i&nbsp;twierdzenie Ovchinnikova). Funktorem dualnym do \(K_\Phi\) jest \(K_{\Psi^+}\), \(\Psi=K_\Phi(\ell^1,\ell^1(2^{-n}))\) [6, Thm.&nbsp;9]. Szczególne przypadki: \(H^{p,q}\) (\(1&lt;p&lt;\infty\), \(1\leqslant q&lt;\infty\)) i&nbsp;\(H^\phi\) (\(\phi\in\Delta_2\)); dla \(HM_\phi\) ograniczoność \(T_\lambda\colon HM_\phi\to m_\phi(\nu)\) [6, Thm.&nbsp;14].</p>
 </aside>
 </section>
 
 
-<!-- 07. Ciągi interpolacyjne – zagadnienie odwrotne · 0:45 · od 6:10 do 6:55 -->
+<!-- 06. Ciągi interpolacyjne – zagadnienie odwrotne · 0:45 · od 5:10 do 5:55 -->
 <section data-slide-topic="Zagadnienie odwrotne" data-duration-seconds="45" data-timing="45">
 <div class="slide-content">
   <p class="eyebrow">Suriektywność operatorów Carlesona</p>
@@ -340,8 +295,8 @@
   </div>
 </div>
 <aside class="notes">
-  <p><strong>Slajd 7/19 · Ciągi interpolacyjne – zagadnienie odwrotne</strong></p>
-  <p><strong>Czas:</strong> 0:45 · <strong>na zegarze:</strong> 6:10–6:55</p>
+  <p><strong>Slajd 6/19 · Ciągi interpolacyjne – zagadnienie odwrotne</strong></p>
+  <p><strong>Czas:</strong> 0:45 · <strong>na zegarze:</strong> 5:10–5:55</p>
   <p>Pytanie odwrotne do poprzedniego: czy dla każdej przestrzeni ciągów \(E\) i&nbsp;każdego jednostajnie oddzielonego \(\lambda\) istnieje przestrzeń \(X\) funkcji holomorficznych, dla której \(\lambda\) jest \(E\)-interpolacyjny? Dla ośrodkowych przestrzeni symetrycznych odpowiedź jest twierdząca.</p>
   <p>Ciągi interpolacyjne dla \(H^\infty\) wykorzystujemy dalej w [2] i [3] przy wyznaczaniu widm.</p>
   <p><strong>Dowód.</strong> Ośrodkowa przestrzeń \(E\) jest przestrzenią interpolacyjną pary \((\ell^1(\nu),\ell^\infty)\), a&nbsp;ta para jest parą Calderóna–Mityagina, więc \(E=K_\Phi(\ell^1(\nu),\ell^\infty)\) dla pewnego parametru \(\Phi\) \(K\)-metody. Bierzemy \(X=K_\Phi(L^1(\mathbb T),L^\infty(\mathbb T))\); \(K\)-metoda ma funktor dualny w&nbsp;sensie Köthego, więc z&nbsp;twierdzenia ze slajdu&nbsp;6 dostajemy \(T_\lambda(HX)=K_\Phi(\ell^1(\nu),\ell^\infty)=E\).</p>
@@ -349,7 +304,7 @@
 </section>
 
 
-<!-- 08. Wagowe operatory złożenia · 1:00 · od 6:55 do 7:55 -->
+<!-- 07. Wagowe operatory złożenia · 1:00 · od 5:55 do 6:55 -->
 <section data-slide-topic="Wagowe operatory złożenia" data-duration-seconds="60" data-timing="60">
 <div class="slide-content">
   <p class="eyebrow">Rys historyczny</p>
@@ -397,8 +352,8 @@
   </div>
 </div>
 <aside class="notes">
-  <p><strong>Slajd 8/19 · Wagowe operatory złożenia</strong></p>
-  <p><strong>Czas:</strong> 1:00 · <strong>na zegarze:</strong> 6:55–7:55</p>
+  <p><strong>Slajd 7/19 · Wagowe operatory złożenia</strong></p>
+  <p><strong>Czas:</strong> 1:00 · <strong>na zegarze:</strong> 5:55–6:55</p>
   <p><strong>Funkcja zliczająca Nevanlinny</strong> (z&nbsp;krotnościami):</p>
   <p style="text-align: center">\[N_\varphi(w)=\sum_{z\in\varphi^{-1}(w)}\log\frac1{|z|},\qquad w\in\mathbb D\setminus\{\varphi(0)\}.\]</p>
   <p>Shapiro (1987), norma istotna na \(H^2\):</p>
@@ -406,6 +361,52 @@
   <p><strong>Miara Carlesona \(uC_\varphi\).</strong> Dla \(1\leqslant p&lt;\infty\), \(u\in H^p\) i&nbsp;borelowskich \(E\subset\overline{\mathbb D}\) (\(\varphi^*\), \(u^*\) – wartości brzegowe):</p>
   <p style="text-align: center">\[\mu_{\varphi,u}^p(E)=\int_{(\varphi^*)^{-1}(E)}|u^*|^p\,dm.\]</p>
   <p>Wtedy \(\|uC_\varphi f\|_{H^p}^p=\int_{\overline{\mathbb D}}|f|^p\,d\mu_{\varphi,u}^p\) dla \(f\in A(\mathbb D)\), a&nbsp;\(uC_\varphi\) jest ograniczony na \(H^p\) wtedy i&nbsp;tylko wtedy, gdy \(\mu_{\varphi,u}^p(\overline{\mathbb D}\cap\{|z-\zeta|&lt;h\})\leqslant Ch\) dla \(\zeta\in\mathbb T\), \(h&gt;0\) (Contreras, Hernández-Díaz 2001). Dla \(u=1\): \(\mu_\varphi=m\circ(\varphi^*)^{-1}\).</p>
+</aside>
+</section>
+
+
+<!-- 08. Podobieństwa i różnice · 1:00 · od 6:55 do 7:55 -->
+<section data-slide-topic="Podobieństwa i różnice" data-duration-seconds="60" data-timing="60">
+<div class="slide-content">
+  <p class="eyebrow">Podobieństwa i&nbsp;różnice</p>
+  <h2>Przestrzenie Hardy’ego, Dirichleta i&nbsp;Blocha</h2>
+  <div class="compare">
+    <div class="thm compare-common enter">
+      <div class="thm-head"><span class="thm-label">Wspólne własności</span></div>
+      <ul class="gold-list">
+        <li>przestrzenie Banacha funkcji holomorficznych na \(\mathbb D\) zawierające wielomiany; funkcjonały \(f\mapsto f(z)\) są ograniczone</li>
+        <li>obroty \(f\mapsto f(e^{i\theta}\,\cdot\,)\) są izometriami</li>
+        <li>multiplikatory należą do \(H^\infty\)</li>
+        <li>\(C_\varphi\) jest ograniczony i&nbsp;odwracalny dla każdego \(\varphi\in\operatorname{Aut}(\mathbb D)\)</li>
+      </ul>
+    </div>
+    <div class="thm compare-diff enter">
+      <div class="thm-head"><span class="thm-label">Różnice</span></div>
+      <table class="compare-table">
+        <thead>
+          <tr><th></th><th>\(HX\)</th><th>\(\mathcal D\)</th><th>\(\mathcal B\)</th></tr>
+        </thead>
+        <tbody>
+          <tr class="enter enter-row"><th>norma</th><td>wartości brzegowe: \(\|f^*\|_X\)</td><td>pochodna: \(\int_{\mathbb D}|f'|^2\,dA\)</td><td>pochodna: \(\sup_{z}(1-|z|^2)|f'(z)|\)</td></tr>
+          <tr class="enter enter-row"><th>\(C_\psi\), \(\psi\in\operatorname{Aut}(\mathbb D)\)</th><td>\(\|C_\psi\|_{H^p}=\bigl(\frac{1+|\psi(0)|}{1-|\psi(0)|}\bigr)^{1/p}\)</td><td>\(\int_{\mathbb D}|(f\circ\psi)'|^2\,dA\)<br>\(\quad=\int_{\mathbb D}|f'|^2\,dA\)</td><td>\(\sup_z(1-|z|^2)|(f\circ\psi)'(z)|\)<br>\(\quad=\sup_z(1-|z|^2)|f'(z)|\)</td></tr>
+          <tr class="enter enter-row"><th>\(\|\delta_z\|\)</th><td>\(\asymp1/\phi_X(1-|z|)\)</td><td>\(\asymp\bigl(\log\frac{e}{1-|z|^2}\bigr)^{1/2}\)</td><td>\(\asymp\log\frac{e}{1-|z|^2}\)</td></tr>
+          <tr class="enter enter-row"><th>\(C_\varphi\), \(\varphi\colon\mathbb D\to\mathbb D\)</th><td>zawsze ograniczony</td><td>nie zawsze ograniczony</td><td>zawsze ograniczony</td></tr>
+          <tr class="enter enter-row"><th>multiplikatory</th><td>\(H^\infty\), \(\|M_u\|=\|u\|_\infty\)</td><td>właściwa podalgebra \(H^\infty\)</td><td>właściwa podalgebra \(H^\infty\)</td></tr>
+          <tr class="enter enter-row"><th>wielomiany gęste</th><td>gdy \(X\) porządkowo ciągła</td><td>tak</td><td>nie; domknięcie to \(\mathcal B_0\)</td></tr>
+          <tr class="enter enter-row"><th>zawierania</th><td>\(H^\infty\subset HX\subset H^1\)</td><td>\(\mathcal D\subset H^2\cap\mathcal B\)</td><td>\(H^\infty\subset\mathcal B\), \(\mathcal B\not\subset H^1\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+  <p><strong>Slajd 8/19 · Podobieństwa i różnice</strong></p>
+  <p><strong>Czas:</strong> 1:00 · <strong>na zegarze:</strong> 6:55–7:55</p>
+  <p>Tutaj przedstawiam wspólne cechy i&nbsp;różnice między badanymi przestrzeniami. Z&nbsp;tabeli omawiam trzy wiersze: funkcjonały ewaluacji, ograniczoność operatora złożenia i&nbsp;multiplikatory.</p>
+  <p><strong>Funkcjonały ewaluacji.</strong> Norma \(\delta_z\) mówi, jak szybko funkcje z&nbsp;przestrzeni mogą rosnąć przy brzegu: w&nbsp;\(HX\) jak \(1/\phi_X(1-|z|)\), dla \(H^p\) jak \((1-|z|^2)^{-1/p}\), w&nbsp;\(\mathcal D\) i&nbsp;\(\mathcal B\) tylko logarytmicznie.</p>
+  <p><strong>Ograniczoność operatora złożenia.</strong> Na \(HX\) i&nbsp;\(\mathcal B\) każdy operator złożenia jest ograniczony, na \(\mathcal D\) nie: jeśli \(\varphi\) jest funkcją wewnętrzną, która nie jest skończonym iloczynem Blaschkego, to \(\varphi=C_\varphi(z)\notin\mathcal D\). Na \(\mathcal B\) wynika to z&nbsp;lematu Schwarza–Picka. Na \(H^1\) i&nbsp;\(H^\infty\) – z&nbsp;zasady podporządkowania Littlewooda; para \((H^1,H^\infty)\) jest \(K\)-domknięta w&nbsp;\((L^1,L^\infty)\) (Jones), a&nbsp;przestrzeń symetryczna z&nbsp;własnością Fatou jest postaci \(K_\Phi(L^1,L^\infty)\), więc \(HX=K_\Phi(H^1,H^\infty)\) i&nbsp;\(C_\varphi\) jest ograniczony na \(HX\).</p>
+  <p><strong>Multiplikatory.</strong> Na \(HX\) multiplikatorami są wszystkie funkcje z&nbsp;\(H^\infty\), z&nbsp;normą \(\|u\|_\infty\). Na \(\mathcal D\) i&nbsp;\(\mathcal B\) mnożenie zmienia pochodną, więc potrzebny jest dodatkowy warunek na \(u'\): dla \(\mathcal B\) \(\sup_z(1-|z|^2)|u'(z)|\log\frac{e}{1-|z|^2}&lt;\infty\) (Arazy, Brown–Shields), dla \(\mathcal D\) – \(|u'|^2\,dA\) jest miarą Carlesona dla \(\mathcal D\) (Stegenga).</p>
+  <p>Wiersz „norma”: \(\|f\|_{HX}=\|f^*\|_X\) dla \(X\) z&nbsp;własnością Fatou; ogólnie \(\|f\|_{HX}=\|f^*\|_{X''}\).</p>
 </aside>
 </section>
 
