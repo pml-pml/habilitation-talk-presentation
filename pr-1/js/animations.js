@@ -12,11 +12,9 @@
   const NS = 'http://www.w3.org/2000/svg';
   const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const PRINT = /print-pdf/i.test(window.location.search);
-  // Podgląd bieżącego i następnego slajdu w oknie prelegenta (iframe z parametrem „receiver”):
-  // bez animacji, tylko kadr statyczny – inaczej każda animacja liczyłaby się trzy razy.
-  const RECEIVER = /(\?|&)receiver/i.test(window.location.search);
-  const STATIC = REDUCED || PRINT || RECEIVER;
-  if (RECEIVER) document.documentElement.classList.add('is-receiver');   // CSS: wejścia i pasek postępu bez ruchu
+  // Podglądy w oknie prelegenta (iframe’y z parametrem „receiver”) mają animacje jak slajd główny
+  // (decyzja autora, 13.12.2026).
+  const STATIC = REDUCED || PRINT;
   const TAU = 2 * Math.PI;
 
   /* ---------------- narzędzia ---------------- */
@@ -276,14 +274,15 @@
   // Po lewej dysk z okręgiem |z| = r, po prawej wykres |f_r(e^{it})| na [0,1) (t/2π) w postaci 72 słupków;
   // kolor słupka i łuku okręgu oznacza jego pierwotne miejsce na 𝕋.
   // f(z) = (1 + z)^{−1/3} − ½(1 − iz)^{−1/3} ∈ H^p dla p < 3.
-  // Cykl 26 s: 1–7 r rośnie od 0,3 do 0,95 (normy rosną); 7,5–10,5 obrót o 0,3 obrotu; 11–14 zamiana
-  // czterech łuków; 14,5–17,5 przestawienie nierosnące f_r^⋆; 18,3–22 linia poziomu s i miara
-  // m({|f_r| > s}); 22,5–24,5 powrót do f_r; 24,5–26 r maleje do 0,3. Normy w L² i L^{2,1} liczone
+  // Cykl 28 s: 1–7 r rośnie od 0,3 do 0,95 (normy rosną); 7,5–10,5 obrót o 0,3 obrotu; 11–14 zamiana
+  // czterech łuków; 14,5–17,5 przestawienie nierosnące f_r^⋆; 18,3–24,4 linia poziomu s schodzi
+  // od 0,78 do 0,1 maksimum (18,5–23,5), złoty odcinek m({|f_r| > s}) rośnie od ok. 0,04 do 0,96;
+  // 24,5–26,5 powrót do f_r; 26,5–28 r maleje do 0,3. Normy w L² i L^{2,1} liczone
   // na siatce 4096 punktów, ‖g‖_{L^{2,1}} = ∫_0^1 t^{−1/2} g^⋆(t) dt.
   factories['hx-symmetric'] = function (root) {
     const C = { ink: '#0d2846', gold: '#C49A5A', blue: '#2E708F', rep: '#AA765E' };
     const N = 72, cx = 66, cy = 98, R = 60, X0 = 152, W = 236, Y0 = 172, H = 146;
-    const CYCLE = 26, R0 = 0.3, R1 = 0.95;
+    const CYCLE = 28, R0 = 0.3, R1 = 0.95;
     const cpow = (a, b, e) => { const m = Math.pow(Math.hypot(a, b), e), g = Math.atan2(b, a) * e; return [m * Math.cos(g), m * Math.sin(g)]; };
     const val = (r, t) => {
       const x = r * Math.cos(t), y = r * Math.sin(t);
@@ -345,11 +344,11 @@
     };
 
     function draw(t) {
-      const r = t < 24.5 ? lerp(R0, R1, ease(clamp((t - 1) / 6))) : lerp(R1, R0, ease(clamp((t - 24.5) / 1.5)));
+      const r = t < 26.5 ? lerp(R0, R1, ease(clamp((t - 1) / 6))) : lerp(R1, R0, ease(clamp((t - 26.5) / 1.5)));
       const h = prof(r, N).map(v => v / HM);
       const order = [...h.keys()].sort((a, b) => h[b] - h[a]), rank = [];
       order.forEach((k, i) => { rank[k] = i; });
-      const sR = ease(clamp((t - 7.5) / 3)), sI = ease(clamp((t - 11) / 3)), sS = ease(clamp((t - 14.5) / 3)), sB = ease(clamp((t - 22.5) / 2));
+      const sR = ease(clamp((t - 7.5) / 3)), sI = ease(clamp((t - 11) / 3)), sS = ease(clamp((t - 14.5) / 3)), sB = ease(clamp((t - 24.5) / 2));
       const lift = sI > 0 && sI < 1 ? 7 * Math.sin(Math.PI * sI) : 0;
       for (let k = 0; k < N; k++) {
         const pr = (k + SHIFT) % N, pi = iet(pr);
@@ -362,8 +361,8 @@
       }
       guide.setAttribute('r', f1(R * r));
       // Linia poziomu s na przestawieniu nierosnącym.
-      const a = clamp((t - 18.3) / 0.6) * (1 - clamp((t - 21.8) / 0.6));
-      const s = lerp(0.78, 0.3, ease(clamp((t - 18.5) / 3)));
+      const a = clamp((t - 18.3) / 0.6) * (1 - clamp((t - 23.8) / 0.6));
+      const s = lerp(0.78, 0.1, ease(clamp((t - 18.5) / 5)));
       const nr = norms(r);
       let m = 0;
       if (a > 0) { const lvl = s * HM; while (m < M && nr.sorted[m] > lvl) m++; m /= M; }
@@ -376,7 +375,7 @@
       setText(oM, a > 0 ? fmt(m, 2) : '–');
     }
 
-    return { poster: 20.5, pausable: true, frame(t) { draw(t % CYCLE); } };
+    return { poster: 21.6, pausable: true, frame(t) { draw(t % CYCLE); } };
   };
 
   /* ---------------- slajd 5: ciąg interpolacyjny ---------------- */
@@ -1225,6 +1224,7 @@
   // Paraboliczny: a = 1, φ = C^{-1}(C(z) + 0,9i), C(z) = (1 + z)/(1 − z), u(z) = 0,85 + 0,35z;
   //   okrąg o promieniu ρ_n = |u_(n)(0)|^{1/n} zbiega do |u(a)| = 1,2 (n przyspiesza do 1000).
   // Hiperboliczny: φ(z) = (z + q)/(1 + qz), q = 0,3, a = 1 (przyciągający), b = −1, u(z) = 1 + 0,25z;
+  //   orbity w przód φ_n(z_0) → a i wstecz φ_{−n}(z_0) → b (podpisane w dysku);
   //   okręgi ze średnich geometrycznych wzdłuż orbit w przód i wstecz zbiegają do |u(a)| = 1,25
   //   i |u(b)| = 0,75 (ℬ, 𝒟), potem pierścień dla H^p: r_+ = |u(a)|φ'(a)^{−1/p}, r_− = |u(b)|φ'(b)^{−1/p},
   //   p od 12 do 2.
@@ -1435,8 +1435,14 @@
         [x, y] = D(orbit(-k - 1)); bw.push(dot(dotsTop, x, y, 2.8, C.rep));
       }
       const mF = marker(movTop, C.gold), mB = marker(movTop, C.rep), mLf = marker(movLow, C.gold), mLb = marker(movLow, C.rep);
+      // Podpisy orbit: złota φ_n(z_0) w przód (do a), brązowa φ_{−n}(z_0) wstecz (do b, przyciągającego dla φ^{−1}).
+      const tag = col => ({ style: 'font-size:21px;fill:' + col + ';stroke:' + C.paper + ';stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round', 'text-anchor': 'middle', opacity: 0 });
+      const labF = rich(root, 236, 58, [['φ'], ['n', 'sub'], ['(z', ''], ['0', 'sub'], [')', '']], 'mth', tag('#9b6f35'));
+      const labB = rich(root, 124, 58, [['φ'], ['−n', 'sub'], ['(z', ''], ['0', 'sub'], [')', '']], 'mth', tag('#8a5a44'));
       draw = tau => {
         const x = xOf(tau - T0);
+        const aL = clamp((tau - T0) / 0.8).toFixed(2);
+        labF.setAttribute('opacity', aL); labB.setAttribute('opacity', aL);
         for (let j = 0; j < KMAX; j++) {
           const o = (tau < T0 ? 0 : clamp((x - 1 - j) * 4 + 1)).toFixed(2);
           fw[j].setAttribute('opacity', o); bw[j].setAttribute('opacity', o);

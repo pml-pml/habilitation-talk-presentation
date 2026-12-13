@@ -14,8 +14,6 @@
   const TYPES = new Set(['elliptic', 'parabolic', 'hyperbolic']);
   const reduceMotion = !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
   const print = new URLSearchParams(location.search).has('print-pdf');
-  // Podgląd w oknie prelegenta (iframe z parametrem „receiver”): tylko kadr statyczny.
-  const receiver = new URLSearchParams(location.search).has('receiver');
   const TAU = 2 * Math.PI;
   const cx = 280, cy = 265, R = 204;
   const z = (re, im = 0) => ({re, im});
@@ -218,7 +216,7 @@
     }
     const active = instances.find(x => x.active);
     if (!active) return;
-    if (reduceMotion || print || receiver) {
+    if (reduceMotion || print) {
       const poster = active.type === 'elliptic' ? .3 : .8;
       active.render(poster, active.duration * poster);
       return;
@@ -232,7 +230,7 @@
         if (!inst) continue;
         instances.push(inst);
         function toggle() {
-          if (!inst.active || reduceMotion || print || receiver) return;
+          if (!inst.active || reduceMotion || print) return;
           inst.paused = !inst.paused;
           inst.last = null;
           inst.figure.classList.toggle('disk-auto-paused', inst.paused);
