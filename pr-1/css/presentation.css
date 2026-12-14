@@ -941,6 +941,21 @@ html, body {
   .reveal .slides section .diagram-wrap .node.pop { transform: translate(-50%, -50%) !important; }
 }
 
+/* Podgląd bieżącego i następnego slajdu w oknie prelegenta (iframe z parametrem „receiver”;
+   klasa ustawiana w js/animations.js): stan końcowy, bez ruchu (decyzja autora, 14.12.2026). */
+.is-receiver .reveal .slides section .enter,
+.is-receiver .reveal .slides section svg.diagram .draw,
+.is-receiver .reveal .slides section svg.diagram .pop,
+.is-receiver .reveal .slides section .diagram-wrap .pop,
+.is-receiver .reveal .overview svg.links path {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  stroke-dashoffset: 0 !important;
+}
+.is-receiver .reveal .slides section .diagram-wrap .node.pop { transform: translate(-50%, -50%) !important; }
+.is-receiver .reveal .slides > section.present:not(:first-child):not(.closing)::after { animation: none; }
+
 @media (max-width: 720px) {
   :root { --deck-body: 26px; --deck-h1: 54px; }
   .reveal .title-layout { grid-template-columns: minmax(0, 1fr) 250px; }

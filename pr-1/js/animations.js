@@ -12,9 +12,12 @@
   const NS = 'http://www.w3.org/2000/svg';
   const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const PRINT = /print-pdf/i.test(window.location.search);
-  // Podglądy w oknie prelegenta (iframe’y z parametrem „receiver”) mają animacje jak slajd główny
-  // (decyzja autora, 13.12.2026).
-  const STATIC = REDUCED || PRINT;
+  // Podglądy bieżącego i następnego slajdu w oknie prelegenta (iframe’y z parametrem „receiver”):
+  // tylko kadr statyczny (decyzja autora, 14.12.2026). Okno prelegenta i jego podglądy działają w tym
+  // samym procesie co prezentacja, więc animacje w podglądach spowalniały przełączanie slajdów.
+  const RECEIVER = /(\?|&)receiver/i.test(window.location.search);
+  const STATIC = REDUCED || PRINT || RECEIVER;
+  if (RECEIVER) document.documentElement.classList.add('is-receiver');   // CSS: stan końcowy wejść i diagramów
   const TAU = 2 * Math.PI;
 
   /* ---------------- narzędzia ---------------- */

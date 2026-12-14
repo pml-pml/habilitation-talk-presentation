@@ -8,15 +8,15 @@
   <meta name="description" content="Osiągnięcie naukowe: Przestrzenie funkcji holomorficznych, operatory Carlesona i wagowe operatory złożenia.">
   <title>Przestrzenie funkcji holomorficznych, operatory Carlesona i wagowe operatory złożenia</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <!-- Wersje bibliotek są przypięte. Przed wystąpieniem przygotujemy wersję offline. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reset.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
-  <link id="reveal-theme" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/moon.css">
+  <!-- Biblioteki lokalnie, bez sieci (14.12.2026): reveal.js 6.0.2 i MathJax 3.2.2 w vendor/ (opis w vendor/README.md). -->
+  <link rel="stylesheet" href="vendor/reveal.js-6.0.2/reset.css">
+  <link rel="stylesheet" href="vendor/reveal.js-6.0.2/reveal.css">
+  <link id="reveal-theme" rel="stylesheet" href="vendor/reveal.js-6.0.2/theme/moon.css">
   <script>
     const selectedTheme = new URLSearchParams(location.search).get('theme');
     if (selectedTheme === 'dracula') {
       document.getElementById('reveal-theme').href =
-        'https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/dracula.css';
+        'vendor/reveal.js-6.0.2/theme/dracula.css';
     }
   </script>
   <link rel="stylesheet" href="css/presentation.css">
@@ -902,10 +902,10 @@
 
   </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/math.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/notes.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/zoom.js"></script>
+<script src="vendor/reveal.js-6.0.2/reveal.js"></script>
+<script src="vendor/reveal.js-6.0.2/plugin/math.js"></script>
+<script src="vendor/reveal.js-6.0.2/plugin/notes.js"></script>
+<script src="vendor/reveal.js-6.0.2/plugin/zoom.js"></script>
 <script>
   // Dopasowanie CAŁEGO płótna do okna. Sama regulacja wysokości przy stałej
   // szerokości pozostawiała dolny pas na szerszych ekranach (np. 21:9).
@@ -953,13 +953,27 @@
     transitionSpeed: 'fast',
     backgroundTransition: 'fade',
     mathjax3: {
-      mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js',
+      mathjax: 'vendor/mathjax-3.2.2/es5/tex-mml-chtml.js',
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']]
       },
       options: {
         skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      // Wtyczka math po każdej zmianie slajdu wywołuje MathJax.typeset() dla całego dokumentu.
+      // Wszystkie wzory (także w notatkach) są składane przy wczytaniu, a skrypty nie dopisują nowych,
+      // więc po złożeniu wywołanie bez argumentów nic nie robi. Wcześniej przełączenie slajdu trwało
+      // 1,4–5 s i wydłużało się z każdym przejściem (pomiar 14.12.2026).
+      startup: {
+        ready: () => {
+          MathJax.startup.defaultReady();
+          MathJax.startup.promise.then(() => {
+            Reveal.layout();
+            const typeset = MathJax.typeset;
+            MathJax.typeset = elements => (elements ? typeset.call(MathJax, elements) : undefined);
+          });
+        }
       }
     },
     plugins: [RevealMath.MathJax3, RevealNotes, RevealZoom]
