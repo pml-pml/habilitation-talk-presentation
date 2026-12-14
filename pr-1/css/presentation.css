@@ -4,6 +4,16 @@
  * inspirowany zaakceptowaną ilustracją z czata.
  */
 
+/* Pismo Inter 3.19 z vendor/ (wersja offline, 14.12.2026): te same pliki statyczne co czcionka systemowa
+   na komputerze autora, grubości 400–900 (640, 650 → 700, 750 → 800, <strong> w pogrubionym tekście → 900);
+   bez kursywy, jak dotąd – przeglądarka pochyla krój prosty. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: block; src: url("../vendor/inter-3.19/Inter-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: block; src: url("../vendor/inter-3.19/Inter-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: block; src: url("../vendor/inter-3.19/Inter-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: block; src: url("../vendor/inter-3.19/Inter-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: block; src: url("../vendor/inter-3.19/Inter-ExtraBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 900; font-display: block; src: url("../vendor/inter-3.19/Inter-Black.woff2") format("woff2"); }
+
 :root {
   --deck-font: "Inter", "Segoe UI", "DejaVu Sans", sans-serif;
   --deck-body: 29px;
